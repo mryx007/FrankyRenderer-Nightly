@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: FrankyRenderer\n"
-"PO-Revision-Date: 2026-12-11 10:02+0000\n"
+"PO-Revision-Date: 2026-12-12 10:51+0000\n"
 "Last-Translator: xLn2 <xln2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/frankyrenderer/"
 "settings-menu/tr/>\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #. Category
 #. Category heading
@@ -188,11 +188,13 @@ msgstr ""
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
 msgid "Statistics Over Bottom Bar"
-msgstr ""
+msgstr "İstatistik Alt Çubuğa Taşsın"
 
 #. Setting description (General > Image Analysis > Statistics Over Bottom Bar)
 msgid "Ctrl+J may reach down over the black bar below the picture."
 msgstr ""
+"Ctrl+J ile açılan İstatistik, resmin altındaki siyah çubuğun üzerine "
+"taşabilir."
 
 #. Section heading (General)
 #. Setting name (Shortcuts > )
@@ -326,7 +328,7 @@ msgstr ""
 #. Choice (General > Background & Transparency > Blend Against Tiles)
 #. Choice (Scaling > Filters > Skip Downscale Anti-Aliasing)
 msgid "Default (Off)"
-msgstr ""
+msgstr "Olağan (Kapalı)"
 
 #. Choice (General > Background & Transparency > Skip Target Clearing)
 #. Choice (General > Background & Transparency > Blend Against Tiles)
@@ -338,7 +340,7 @@ msgstr "Kapalı"
 #. Choice (General > Background & Transparency > Blend Against Tiles)
 #. Choice (Scaling > Filters > Skip Downscale Anti-Aliasing)
 msgid "On"
-msgstr ""
+msgstr "Açık"
 
 #. Setting name (General > Background & Transparency)
 #. Setting name (Shortcuts > )
@@ -425,153 +427,159 @@ msgstr ""
 #. Section heading (General)
 #. Setting name (Shortcuts > )
 msgid "Diagnostics"
-msgstr ""
+msgstr "Teşhis"
 
 #. Setting name (General > Diagnostics)
 msgid "Diagnostic Log"
-msgstr ""
+msgstr "Teşhis Günlüğü"
 
 #. Setting description (General > Diagnostics > Diagnostic Log)
 msgid ""
 "Records the next start of the player for a bug report, then turns itself off."
 msgstr ""
+"Bir hata raporu için oynatıcının bir sonraki başlatılmasından itibaren kayıt "
+"alır ve sonrasında kendini kapatır."
 
 #. Setting name (General > Diagnostics)
 msgid "Save Report"
-msgstr ""
+msgstr "Raporu Kaydet"
 
 #. Setting description (General > Diagnostics > Save Report)
 msgid "Saves a report for a bug report on the desktop."
-msgstr ""
+msgstr "Hata raporu için ilgili dosyayı masaüstüne kaydeder."
 
 #. Button (General > Diagnostics > Save Report)
 msgid "Save"
-msgstr ""
+msgstr "Kaydet"
 
 #. Section heading (General)
 msgid "Menu Appearance"
-msgstr ""
+msgstr "Menü Görünümü"
 
 #. Section description (General > Menu Appearance)
 msgid "Look and behaviour of this settings window. Applies immediately."
 msgstr ""
+"Bu ayarlar penceresinin görünümü ve davranışı. Değişiklikler anında "
+"uygulanır."
 
 #. Setting name (General > Menu Appearance)
 msgid "Theme"
-msgstr ""
+msgstr "Tema"
 
 #. Choice (General > Menu Appearance > Theme)
 msgid "Indigo"
-msgstr ""
+msgstr "Çivit"
 
 #. Choice (General > Menu Appearance > Theme)
 msgid "Graphite"
-msgstr ""
+msgstr "Grafit (Kurşunî)"
 
 #. Choice (General > Menu Appearance > Theme)
 msgid "Midnight"
-msgstr ""
+msgstr "Gece Mavisi"
 
 #. Choice (General > Menu Appearance > Theme)
 msgid "Ocean"
-msgstr ""
+msgstr "Okyanus"
 
 #. Choice (General > Menu Appearance > Theme)
 msgid "Light"
-msgstr ""
+msgstr "Aydınlık"
 
 #. Choice (General > Menu Appearance > Theme)
 msgid "Night Rose"
-msgstr ""
+msgstr "Gece Gülü"
 
 #. Setting name (General > Menu Appearance)
 msgid "Accent Color"
-msgstr ""
+msgstr "Vurgu Rengi"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Violet"
-msgstr ""
+msgstr "Menekşe"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Blue"
-msgstr ""
+msgstr "Mavi"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Teal"
-msgstr ""
+msgstr "Camgöbeği"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Green"
-msgstr ""
+msgstr "Yeşil"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Orange"
-msgstr ""
+msgstr "Turuncu"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Pink"
-msgstr ""
+msgstr "Pembe"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Windows"
-msgstr ""
+msgstr "Windows'a Uy"
 
 #. Choice (General > Menu Appearance > Accent Color)
 msgid "Theme Accent"
-msgstr ""
+msgstr "Tema Vurgusu"
 
 #. Setting name (General > Menu Appearance)
 msgid "Window Background"
-msgstr ""
+msgstr "Pencere Arka Planı"
 
 #. Setting description (General > Menu Appearance > Window Background)
 msgid "Background across the entire settings window."
-msgstr ""
+msgstr "Tüm ayarlar penceresinin arka plan rengi."
 
 #. Button (General > Menu Appearance > Window Background)
 #. Button (General > Menu Appearance > Menu Text)
 #. Button (General > Menu Appearance > Menu Highlights)
 msgid "Choose Color…"
-msgstr ""
+msgstr "Renk Seçin…"
 
 #. Setting name (General > Menu Appearance)
 msgid "Menu Text"
-msgstr ""
+msgstr "Menü Yazıları"
 
 #. Setting description (General > Menu Appearance > Menu Text)
 msgid "Text color for the settings menu."
-msgstr ""
+msgstr "Ayarlar penceresi için yazı rengi."
 
 #. Setting name (General > Menu Appearance)
 msgid "Menu Highlights"
-msgstr ""
+msgstr "Menü Vurguları"
 
 #. Setting description (General > Menu Appearance > Menu Highlights)
 msgid "Color of active icons, tabs, switches and focus."
-msgstr ""
+msgstr "Etkin simgelerin, sekmelerin, anahtarların ve odak noktasının rengi."
 
 #. Setting name (General > Menu Appearance)
 msgid "Custom Colors"
-msgstr ""
+msgstr "Özel Renkler"
 
 #. Button (General > Menu Appearance > Custom Colors)
 msgid "Use Theme Colors"
-msgstr ""
+msgstr "Tema Renklerini Kullan"
 
 #. Setting name (General > Menu Appearance)
 msgid "Language"
-msgstr ""
+msgstr "Dil"
 
 #. Setting description (General > Menu Appearance > Language)
 msgid ""
 "Language of this settings window. Automatic follows Windows; missing "
 "translations show English."
 msgstr ""
+"Bu ayarlar penceresinin dili. Otomatik olarak Windows'u takip eder; eksik "
+"çeviriler İngilizce gösterilir."
 
 #. Choice (General > Menu Appearance > Language)
 #. Menu text; keep %d and %s placeholders
 msgid "Automatic (Windows)"
-msgstr ""
+msgstr "Otomatik (Windows)"
 
 #. Choice (General > Menu Appearance > Language)
 #. Menu text; keep %d and %s placeholders
@@ -580,27 +588,29 @@ msgstr ""
 
 #. Setting name (General > Menu Appearance)
 msgid "Remember Last Page"
-msgstr ""
+msgstr "Son Sayfayı Hatırla"
 
 #. Setting description (General > Menu Appearance > Remember Last Page)
 msgid "Opens this window on the page you left."
-msgstr ""
+msgstr "Son kaldığınız sayfayı açar."
 
 #. Setting name (General > Menu Appearance)
 msgid "Show Sidebar"
-msgstr ""
+msgstr "Yan Çubuğu Göster"
 
 #. Setting description (General > Menu Appearance > Show Sidebar)
 msgid ""
 "Show page shortcuts beside the settings. All pages are also available from "
 "the page menu."
 msgstr ""
+"Ayarların yanında sayfa kısayollarını gösterir. Tüm sayfalara sayfa "
+"menüsünden de ulaşabilirsiniz."
 
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "Processing"
-msgstr ""
+msgstr "İşleme"
 
 #. Category description
 msgid "Image cleanup, field processing, dithering and black bar handling."
@@ -4121,11 +4131,11 @@ msgstr ""
 
 #. Quality preset (header)
 msgid "Fast"
-msgstr ""
+msgstr "Hızlı"
 
 #. Quality preset description (header)
 msgid "For weak integrated GPUs."
-msgstr ""
+msgstr "Zayıf entegre GPU'lar için."
 
 #. Quality preset (header)
 msgid "Default"
