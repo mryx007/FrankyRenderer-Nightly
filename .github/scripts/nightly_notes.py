@@ -4,29 +4,20 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 
-
-def entries(text):
-    return list(dict.fromkeys(line.strip() for line in text.splitlines()
-                             if line.strip().startswith("- ")))
-
-
-def key(entry):
-    # An image attached after <br> may change without making the entry new.
-    return entry.split("<br>")[0].strip()
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src" / "Tools"))
+import changelog  # noqa: E402  (src/Tools, shared with the stable release)
 
 
 def new_entries(current, previous):
-    old = {key(line) for line in entries(previous)}
-    return "\n".join(line for line in entries(current) if key(line) not in old)
+    """The entries new since `previous`, under **Added**, **Changed**, **Fixed**."""
+    return changelog.render(changelog.without(current, previous))
 
 
 def unreleased(current, released):
     """The changelog without the entries a stable release already contains."""
-    old = {key(line) for line in entries(released)}
-    lines = [line for line in current.splitlines()
-             if not (line.strip().startswith("- ") and key(line.strip()) in old)]
-    return "\n".join(lines).strip("\n") + "\n" if lines else ""
+    return changelog.file_text(changelog.without(current, released))
 
 
 def promoted_commit(marker):
@@ -54,9 +45,9 @@ def main():
     sha = os.environ["GITHUB_SHA"]
     build = os.environ["BUILD_ID"]
     current = Path("docs/nightly-changelog.md").read_text(encoding="utf-8")
-    # Empty right after a stable release removed the released entries.
-    if current.strip() and not entries(current):
-        raise ValueError("The cumulative changelog must contain concise bullet entries")
+    errors = changelog.problems(current)
+    if errors:
+        raise ValueError("docs/nightly-changelog.md: " + "; ".join(errors))
     result = subprocess.run(["gh", "api", f"repos/{repository}/releases/latest"],
                             capture_output=True, text=True, encoding="utf-8")
     previous = ""

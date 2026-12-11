@@ -1,21 +1,54 @@
-"""Nightly notes list only entries that are new since the previous build."""
+"""Nightly notes list only entries that are new since the previous build,
+grouped like the stable release notes."""
+from pathlib import Path
+import sys
 import unittest
 
 import nightly_notes
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src" / "Tools"))
+import changelog  # noqa: E402
+
+EMPTY = "### Added\n\n### Changed\n\n### Fixed\n"
+
 
 class NightlyNotesTest(unittest.TestCase):
     def test_new_entries_only(self):
-        previous = "- Fixed one.\n- Added two.<br><img src=a>\n"
-        current = "- Fixed one.\n- Added two.<br><img src=b>\n- Fixed three.\n"
-        self.assertEqual(nightly_notes.new_entries(current, previous), "- Fixed three.")
+        previous = "### Added\n- Added two.<br><img src=a>\n\n### Changed\n\n### Fixed\n- Fixed one.\n"
+        current = ("### Added\n- Added two.<br><img src=b>\n- Added four.\n\n### Changed\n\n"
+                   "### Fixed\n- Fixed one.\n- Fixed three.\n")
+        self.assertEqual(nightly_notes.new_entries(current, previous),
+                         "**Added**\n- Added four.\n\n**Fixed**\n- Fixed three.")
+        self.assertEqual(nightly_notes.new_entries(current, current), "")
+
+    def test_previous_without_sections(self):
+        # The Nightly before the sections existed: its entries are not new.
+        current = "### Added\n\n### Changed\n- Old one.\n\n### Fixed\n- New one.\n"
+        self.assertEqual(nightly_notes.new_entries(current, "- Old one.\n"), "**Fixed**\n- New one.")
 
     def test_unreleased_entries_stay(self):
-        released = "- Fixed one.\n- Added two.<br><img src=a>\n"
-        current = "- Fixed one.\n- Added two.<br><img src=b>\n- Fixed three.\n- Added four.\n"
-        self.assertEqual(nightly_notes.unreleased(current, released), "- Fixed three.\n- Added four.\n")
-        self.assertEqual(nightly_notes.unreleased(released, released), "")
-        self.assertEqual(nightly_notes.unreleased(current, ""), current)
+        released = "### Added\n- Added two.<br><img src=a>\n\n### Changed\n\n### Fixed\n- Fixed one.\n"
+        current = ("### Added\n- Added two.<br><img src=b>\n- Added four.\n\n### Changed\n\n"
+                   "### Fixed\n- Fixed one.\n- Fixed three.\n")
+        self.assertEqual(nightly_notes.unreleased(current, released),
+                         "### Added\n- Added four.\n\n### Changed\n\n### Fixed\n- Fixed three.\n")
+        self.assertEqual(nightly_notes.unreleased(released, released), EMPTY)
+        self.assertEqual(nightly_notes.unreleased(EMPTY, ""), EMPTY)
+
+    def test_stable_notes(self):
+        text = "### Added\n- New.\n\n### Changed\n\n### Fixed\n- Crash.\n"
+        self.assertEqual(changelog.render(changelog.without(text, ""), footer=True),
+                         "**Added**\n- New.\n\n**Fixed**\n- Crash.\n\n" + changelog.FOOTER)
+        self.assertEqual(changelog.render(changelog.without(text, text), footer=True), "")
+
+    def test_check(self):
+        self.assertEqual(changelog.problems(EMPTY), [])
+        self.assertEqual(changelog.problems("### Added\n- A.\n### Changed\n### Fixed\n- B.\n"), [])
+        self.assertTrue(changelog.problems("- Outside.\n" + EMPTY))
+        self.assertTrue(changelog.problems("### Added\n### Fixed\n### Changed\n"))
+        self.assertTrue(changelog.problems("### Added\n### Changed\n### Fixed\n### Removed\n"))
+        self.assertTrue(changelog.problems(EMPTY + "Some prose.\n"))
+        self.assertTrue(changelog.problems(""))
 
     def test_stable_marker(self):
         sha = "38646bc7e5" + "0" * 30
