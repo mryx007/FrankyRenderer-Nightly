@@ -3744,8 +3744,8 @@ msgid "Lowers the value by %s."
 msgstr "将数值降低 %s。"
 
 #. Setting description (Shortcuts >  > Image Analysis)
+#. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
 #. Setting description (Shortcuts >  > Switch Display Mode in Fullscreen)
-#. Setting description (Shortcuts >  > Diagnostics)
 msgid "Switches on or off; each press changes it."
 msgstr "开启或关闭，每按一次切换一次。"
 
