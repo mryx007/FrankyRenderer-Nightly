@@ -1,14 +1,9 @@
 name: Remove Nightlies after stable release
 
-# Start this by hand after a stable release: every Nightly published before
-# the latest stable release is superseded by it and is deleted together with
-# its tag. The stable repository's token cannot write here, so this repository
-# checks the public stable release itself.
-# It also sets the source version to the stable version, which the next release
-# expects, and removes the entries that release contains from
-# docs/nightly-changelog.md, so the changelog lists what came after it. That
-# commit is pushed with this workflow's token, which never starts
-# other workflows, so no new Nightly is built for it.
+# Start by hand after a stable release: deletes every older Nightly and its
+# tag, sets the source version to the stable one and removes the released
+# entries from docs/nightly-changelog.md. The commit is pushed with this
+# workflow's token, which starts no other workflow.
 on:
   workflow_dispatch:
 

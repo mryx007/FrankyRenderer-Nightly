@@ -1,20 +1,10 @@
-// Plays a real video file through LAV Splitter and LAV Video into the renderer,
-// without a player, and reports at several places in the file what Ctrl+J
-// shows and what the picture looks like. LAV Filters comes from
-// src/deps/lavfilters (Tools/fetch_test_filters.py), loaded without
-// registration, so it works whether LAV Filters is installed or not.
-//
-// Run it through Tests/run_tests.py --play FILE, which gives it disposable
-// settings; on its own it refuses to start, as it would use the real ones.
-//
+// Plays a file through unregistered LAV Filters (src/deps/lavfilters) into the
+// renderer and reports Ctrl+J and the picture at several places. Only via
+// Tests/run_tests.py --play FILE, which gives it disposable settings.
 //   test_file_playback FILE [--at 10,50,90] [--seconds 3] [--hw d3d11|dxva2|none]
-//                      [--dll FrankyRenderer.ax] [--lav DIR] [--pause-redraw]
-//                      [--scenarios | --script STEPS]
-//
-// --scenarios plays fixed player sequences (fullscreen controls while paused,
-// window size, zoom and pan, frame step, paused seek, Ctrl+J, stop and start)
-// and checks the picture after every step. --script runs the steps
-// run_tests.py --replay takes from a reporter's log, in the player's order.
+//     [--dll FrankyRenderer.ax] [--lav DIR] [--pause-redraw] [--scenarios | --script STEPS]
+// --scenarios checks the picture after fixed player steps; --script replays
+// the steps run_tests.py --replay takes from a reporter's log.
 #include <windows.h>
 #include <dshow.h>
 #include <dvdmedia.h>

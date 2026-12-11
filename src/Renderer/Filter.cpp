@@ -2134,13 +2134,11 @@ BOOL Renderer::ScheduleSample(IMediaSample* sample)
 
 HRESULT Renderer::ShouldDrawSampleNow(IMediaSample* sample, REFERENCE_TIME* start, REFERENCE_TIME* stop)
 {
-    // The base heuristic times DoRenderSample, which includes waiting for the
-    // DXGI queue, as render cost. It then drops samples half a duration late:
-    // about 4 ms for Smooth Motion's display-rate outputs, which ordinary clock
-    // jitter reaches. Present such samples; drop only when clearly behind.
-    //
-    // A video faster than the display chooses its frames first, so the
-    // frames between them count as skipped, not as late drops.
+    // The base class counts the DXGI queue wait as render cost and drops
+    // samples half a duration late, which clock jitter reaches with Smooth
+    // Motion; drop only when clearly behind. Frames a faster-than-display
+    // video leaves out count as skipped, not as late drops.
+
     // A step is complete and the graph is about to pause: the next picture
     // waits; Pause cancels its wait and Run schedules it again.
     if (stepHeld && m_State == State_Running)

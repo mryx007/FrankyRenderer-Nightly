@@ -1,13 +1,7 @@
-// The same picture through the 8-bit, 10-bit and 16-bit float outputs must
-// look the same on the display. Each case renders grey steps and colours (SDR
-// BT.709 and HDR10 sources) with one setting changed and compares what the
-// display shows from each output:
-//   Windows HDR off: integer outputs go to the display as they are; Windows
-//   encodes a 16-bit float (linear) output with the sRGB curve.
-//   Windows HDR on: integer SDR is shown as sRGB at Windows' SDR content
-//   brightness, integer PQ as PQ, 16-bit float as scRGB (1.0 = 80 nits).
-// 8-bit cannot carry PQ, so HDR passthrough compares 10-bit and 16-bit only.
-// Run through Tests/run_tests.py --output-consistency (it uses test settings).
+// 8-bit, 10-bit and 16-bit float outputs must look the same on the display,
+// decoded as Windows shows them (float: sRGB without HDR, scRGB with HDR).
+// HDR passthrough compares 10-bit and 16-bit only, 8-bit cannot carry PQ.
+// Run via Tests/run_tests.py --output-consistency.
 #include "Renderer/Backend.h"
 #include "Renderer/SdrWhiteLevel.h"
 #include <DirectXPackedVector.h>

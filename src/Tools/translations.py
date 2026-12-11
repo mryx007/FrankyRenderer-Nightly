@@ -1,13 +1,7 @@
-"""Settings menu translations (gettext, maintained on Weblate).
+"""Settings menu translations (gettext, Weblate); English is the lookup key.
 
-  translations.py rc OUT        resource script embedding translations/*.po that
-                                are fully translated (called by build.cmd)
-  translations.py template      rebuild translations/FrankyRenderer.pot from the
-                                menu (builds and runs Tools/menu_texts.cpp)
-
-English is the source language and the lookup key. Translators edit
-translations/<language>.po on Weblate; the renderer embeds them as "PO"
-resources named by language and falls back to English for missing texts.
+  translations.py rc OUT     resource script with the fully translated .po files
+  translations.py template   rebuild translations/FrankyRenderer.pot from the menu
 """
 import argparse
 import subprocess

@@ -1,27 +1,10 @@
 #pragma once
-// Content profiles: settings that differ for videos from chosen folders, e.g.
-// other scalers for anime. Each profile is a key in the settings file
-// (Settings.ini), named like the profile:
-//
-//   [Settings\Profiles\Anime]
-//   Folders="D:\Anime;E:\Serien\Anime"
-//   Monitors="<display profile id>;<display profile id>"
-//   Resolution="1080-2160"   (lines; 0 = open end)
-//   FrameRate="0-30"
-//   Ranges="SDR;HDR10+"
-//   Shortcut=<key combination, see Settings/Shortcuts.h>
-//   Renderer.smoothMotion=0
-//
-// A profile only stores what differs from the display's normal settings
-// ("Main"), as "Section.key" lines of the settings backup. A profile applies
-// to videos that meet all its conditions: in one of its folders (subfolders
-// included), in its resolution and frame rate range and of one of its dynamic
-// ranges. Without folders it applies wherever the other conditions hold; with
-// no condition at all it applies nowhere. Among matching profiles the closest
-// folder wins, then the one with more conditions, then the first tab. Without
-// monitors the profile applies on every display, otherwise only on the listed
-// ones. The renderer decides once per file, before the first picture. While
-// the menu shows another profile, the playing video previews it.
+// Content profiles: [Settings\Profiles\<name>] with Folders, Monitors,
+// Resolution ("1080-2160", 0 = open), FrameRate, Ranges, Shortcut and the
+// "Section.key" values that differ from Main. A profile applies when all its
+// conditions hold (none: nowhere); the closest folder wins, then more
+// conditions, then the first tab. Decided once per file, before the first
+// picture; the menu previews the profile it shows.
 #include "Settings/SettingsIni.h"
 #include "Settings/QualityPresets.h"
 #include "Settings/SettingsStore.h"
