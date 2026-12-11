@@ -193,7 +193,8 @@ msgstr "Statistik über unterem Balken"
 
 #. Setting description (General > Image Analysis > Statistics Over Bottom Bar)
 msgid "Ctrl+J may reach down over the black bar below the picture."
-msgstr "Ctrl+J darf nach unten über den schwarzen Balken unter dem Bild reichen."
+msgstr ""
+"Ctrl+J darf nach unten über den schwarzen Balken unter dem Bild reichen."
 
 #. Section heading (General)
 #. Setting name (Shortcuts > )
@@ -4117,8 +4118,8 @@ msgid "Lowers the value by %s."
 msgstr "Verringert den Wert um %s."
 
 #. Setting description (Shortcuts >  > Image Analysis)
+#. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
 #. Setting description (Shortcuts >  > Switch Display Mode in Fullscreen)
-#. Setting description (Shortcuts >  > Diagnostics)
 msgid "Switches on or off; each press changes it."
 msgstr "Schaltet ein oder aus, jeder Druck wechselt."
 

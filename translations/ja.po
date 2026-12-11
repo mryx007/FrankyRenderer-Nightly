@@ -4042,8 +4042,8 @@ msgid "Lowers the value by %s."
 msgstr "値を%s減らします。"
 
 #. Setting description (Shortcuts >  > Image Analysis)
+#. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
 #. Setting description (Shortcuts >  > Switch Display Mode in Fullscreen)
-#. Setting description (Shortcuts >  > Diagnostics)
 msgid "Switches on or off; each press changes it."
 msgstr "押すたびにオン/オフを切り替えます。"
 

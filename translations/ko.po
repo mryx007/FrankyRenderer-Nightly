@@ -4022,8 +4022,8 @@ msgid "Lowers the value by %s."
 msgstr "값을 %s만큼 낮춥니다."
 
 #. Setting description (Shortcuts >  > Image Analysis)
+#. Setting description (Shortcuts >  > Statistics Over Bottom Bar)
 #. Setting description (Shortcuts >  > Switch Display Mode in Fullscreen)
-#. Setting description (Shortcuts >  > Diagnostics)
 msgid "Switches on or off; each press changes it."
 msgstr "켜거나 끕니다. 누를 때마다 상태가 바뀝니다."
 
