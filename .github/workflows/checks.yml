@@ -29,6 +29,7 @@ jobs:
       - run: python .github/scripts/test_nightly_notes.py
       - run: python src/Tools/changelog.py --check docs/nightly-changelog.md
       - run: python .github/scripts/test_spam_guard.py
+      - run: python src/Tools/test_check_comments.py
   formatting:
     runs-on: windows-2022
     steps:
