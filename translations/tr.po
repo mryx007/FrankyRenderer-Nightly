@@ -9,15 +9,18 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: tr\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"Last-Translator: xLn2 <xln2@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Turkish <https://hosted.weblate.org/projects/frankyrenderer/"
+"settings-menu/tr/>\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"PO-Revision-Date: 2026-12-11 10:02+0000\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #. Category
 #. Category heading
 #. Setting name (Shortcuts > )
 msgid "General"
-msgstr ""
+msgstr "Genel"
 
 #. Category description
 msgid "Output precision, display mode switching, background and image analysis."
@@ -27,7 +30,7 @@ msgstr ""
 #. Section heading (General)
 #. Setting name (Shortcuts > )
 msgid "Output"
-msgstr ""
+msgstr "Çıktı"
 
 #. Tab (General)
 msgid "Background"
@@ -35,60 +38,62 @@ msgstr ""
 
 #. Tab (General)
 msgid "Appearance"
-msgstr ""
+msgstr "Görünüm"
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "Output Texture Format"
-msgstr ""
+msgstr "Çıktının Doku Biçimi"
 
 #. Setting description (General > Output > Output Texture Format)
 msgid "Precision of the final output texture. Auto: 8-bit when the display receives 8 bits, otherwise 10-bit."
 msgstr ""
+"Son çıktı dokusunun çözünürlüğü. Otomatik: Ekran 8 bit aldığında 8 bit, aksi "
+"takdirde 10 bit."
 
 #. Choice (General > Output > Output Texture Format)
 #. Setting name (Shortcuts > )
 msgid "Auto (Display)"
-msgstr ""
+msgstr "Otomatik (Ekran)"
 
 #. Choice (General > Output > Output Texture Format)
 #. Setting name (Shortcuts > )
 msgid "8-bit Integer (SDR)"
-msgstr ""
+msgstr "8-bit Tam sayı (SDR)"
 
 #. Choice (General > Output > Output Texture Format)
 #. Setting name (Shortcuts > )
 msgid "Prefer 10-bit Integer"
-msgstr ""
+msgstr "10-bit Tam sayı tercih et"
 
 #. Choice (General > Output > Output Texture Format)
 #. Setting name (Shortcuts > )
 msgid "Prefer 16-bit Float"
-msgstr ""
+msgstr "16-bit Ondalıklı sayı tercih et"
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "RGB Output Levels"
-msgstr ""
+msgstr "RGB Çıktı Düzeyi"
 
 #. Setting description (General > Output > RGB Output Levels)
 msgid "Match the RGB range used by the display and GPU driver."
-msgstr ""
+msgstr "Ekran ve GPU sürücüsü tarafından kullanılan RGB aralığını eşleştirir."
 
 #. Choice (General > Output > RGB Output Levels)
 #. Setting name (Shortcuts > )
 msgid "Auto (Output)"
-msgstr ""
+msgstr "Otomatik (Çıktı)"
 
 #. Choice (General > Output > RGB Output Levels)
 #. Setting name (Shortcuts > )
 msgid "PC Levels (0–255)"
-msgstr ""
+msgstr "PC Düzeyi (0-255)"
 
 #. Choice (General > Output > RGB Output Levels)
 #. Setting name (Shortcuts > )
 msgid "TV Levels (16–235)"
-msgstr ""
+msgstr "TV Düzeyi (16-235)"
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
@@ -107,79 +112,85 @@ msgstr ""
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "4 Bit"
-msgstr ""
+msgstr "4 Bit"
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "5 Bit"
-msgstr ""
+msgstr "5 Bit"
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "6 Bit"
-msgstr ""
+msgstr "6 Bit"
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "8 Bit"
-msgstr ""
+msgstr "8 Bit"
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "10 Bit"
-msgstr ""
+msgstr "10 Bit"
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "12 Bit"
-msgstr ""
+msgstr "12 Bit"
 
 #. Choice (General > Output > Dither Target Bit Depth)
 #. Setting name (Shortcuts > )
 msgid "16 Bit"
-msgstr ""
+msgstr "16 Bit"
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "CPU Queue"
-msgstr ""
+msgstr "CPU Kuyruğu"
 
 #. Setting description (General > Output > CPU Queue)
 msgid "Decoded pictures kept ready. More smooths over decoder hiccups but uses more memory."
 msgstr ""
+"Kod çözülmüş resimler hazır tutulur. Kod çözücüdeki aksaklıkları daha iyi "
+"giderir, ancak daha fazla bellek kullanır."
 
 #. Setting name (General > Output)
 #. Setting name (Shortcuts > )
 msgid "GPU Queue"
-msgstr ""
+msgstr "GPU Kuyruğu"
 
 #. Setting description (General > Output > GPU Queue)
 msgid "Pictures Smooth Motion uploads ahead. More uses more video memory."
 msgstr ""
+"Resimler, Akıcı Hareket özelliğiyle önceden yüklenir. Daha fazla yükleme, "
+"daha fazla video belleği kullanır."
 
 #. Section heading (General)
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
 msgid "Image Analysis"
-msgstr ""
+msgstr "Görüntü Analizi"
 
 #. Setting description (General > Image Analysis > Image Analysis)
 msgid "Waveform, histogram, RGB parade, false color and gray ramp, before or after color mapping, without subtitles."
 msgstr ""
+"Dalga formu, histogram, RGB teşhiri, sahte renk ve gri tonlama; renk "
+"eşlemesinden önce veya sonra; altyazı hariç."
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
 msgid "Statistics Text Size (%)"
-msgstr ""
+msgstr "İstatistik Yazı Boyutu (%)"
 
 #. Setting description (General > Image Analysis > Statistics Text Size (%))
 msgid "Size of the Ctrl+J statistics. 100 is the automatic size."
-msgstr ""
+msgstr "Ctrl+J istatistiklerinin boyutu. 100 otomatik boyuttur."
 
 #. Section heading (General)
 #. Setting name (Shortcuts > )
 msgid "Display Mode"
-msgstr ""
+msgstr "Görüntüleme Modu"
 
 #. Section description (General > Display Mode)
 msgid "Switches the display to a listed mode matching the video frame rate in fullscreen and restores it when leaving fullscreen or stopping."
@@ -188,36 +199,44 @@ msgstr ""
 #. Setting name (General > Display Mode)
 #. Setting name (Shortcuts > )
 msgid "Switch Display Mode in Fullscreen"
-msgstr ""
+msgstr "Tam Ekranda Görüntüleme Modunu Değiştir"
 
 #. Setting description (General > Display Mode > Switch Display Mode in Fullscreen)
 msgid "Uses the listed mode whose refresh rate is the lowest whole multiple of the frame rate. Only for this display."
 msgstr ""
+"Kare hızının en düşük tam katı olan yenileme hızına sahip, listelenen modu "
+"kullanır. Yalnızca bu ekran için geçerlidir."
 
 #. Setting name (General > Display Mode)
 msgid "Allowed Modes"
-msgstr ""
+msgstr "İzin Verilen Modlar"
 
 #. Setting description (General > Display Mode > Allowed Modes)
 msgid "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and 59 mean 23.976, 29.97 and 59.94 Hz."
 msgstr ""
+"Virgülle ayrılmış, örneğin 2160p23, ya da çözünürlüğü korumak için sadece "
+"23. 23, 29 ve 59, sırasıyla 23,976, 29,97 ve 59,94 Hz anlamına gelir."
 
 #. Input hint (General > Display Mode > Allowed Modes)
 msgid "e.g. 2160p23, 2160p24, 2160p60"
-msgstr ""
+msgstr "örn. 2160p23, 2160p24, 2160p60"
 
 #. Input error (General > Display Mode > Allowed Modes)
 msgid "Enter display modes like 2160p23, 2160p24, 2160p50, 2160p60 or just 23, 24, 60."
 msgstr ""
+"2160p23, 2160p24, 2160p50, 2160p60 gibi görüntüleme modlarını veya sadece "
+"23, 24, 60 gibi değerleri girin."
 
 #. Setting name (General > Display Mode)
 #. Setting name (Shortcuts > )
 msgid "Pause After Switching (seconds)"
-msgstr ""
+msgstr "Değiştirme Sonrası Bekleme Süresi (saniye)"
 
 #. Setting description (General > Display Mode > Pause After Switching (seconds))
 msgid "Pauses playback while the display resynchronises after a mode change."
 msgstr ""
+"Mod değişikliğinin ardından görüntü yeniden senkronize olurken oynatmayı "
+"duraklatır."
 
 #. Section heading (General)
 #. Setting name (Shortcuts > )
@@ -288,7 +307,7 @@ msgstr ""
 #. Choice (General > Background & Transparency > Blend Against Tiles)
 #. Choice (Processing > Deinterlacing > Algorithm)
 msgid "Off"
-msgstr ""
+msgstr "Kapalı"
 
 #. Choice (General > Background & Transparency > Skip Target Clearing)
 #. Choice (General > Background & Transparency > Blend Against Tiles)
@@ -2520,7 +2539,7 @@ msgstr ""
 #. Button (Shaders > Chain Controls > Disable All Shaders)
 #. Menu text; keep %d and %s placeholders
 msgid "All Off"
-msgstr ""
+msgstr "Tümünü Kapat"
 
 #. Section description (Shaders > AMD CAS)
 msgid "Contrast-adaptive sharpening after scaling."
@@ -2530,7 +2549,7 @@ msgstr ""
 #. Setting name (Shaders > FineDehalo)
 #. Setting name (Shaders > Anti-Ringing)
 msgid "On/Off"
-msgstr ""
+msgstr "Aç/Kapat"
 
 #. Setting description (Shaders > AMD CAS > On/Off)
 #. Setting description (Shaders > FineDehalo > On/Off)
