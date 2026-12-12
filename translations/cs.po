@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: FrankyRenderer\n"
-"PO-Revision-Date: 2026-12-11 01:47+0000\n"
+"PO-Revision-Date: 2026-12-12 10:51+0000\n"
 "Last-Translator: Michal Várady <majkl82@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/frankyrenderer/"
 "settings-menu/cs/>\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #. Category
 #. Category heading
@@ -2825,67 +2825,67 @@ msgstr "Guided Detail Enhance"
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "Clarity"
-msgstr ""
+msgstr "Clarity"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "FSRCNNX 2x"
-msgstr ""
+msgstr "FSRCNNX 2x"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "AiUpscale Photo 2x"
-msgstr ""
+msgstr "AiUpscale Photo 2x"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "RAVU Zoom AR R2"
-msgstr ""
+msgstr "RAVU Zoom AR R2"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "RAVU Zoom R3"
-msgstr ""
+msgstr "RAVU Zoom R3"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "RAVU Zoom AR R3"
-msgstr ""
+msgstr "RAVU Zoom AR R3"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "Anime4K CNN 2x M"
-msgstr ""
+msgstr "Anime4K CNN 2x M"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "ArtCNN C4F16"
-msgstr ""
+msgstr "ArtCNN C4F16"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "CuNNy 2x12 DS"
-msgstr ""
+msgstr "CuNNy 2x12 DS"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "SSimDownscaler"
-msgstr ""
+msgstr "SSimDownscaler"
 
 #. Tab (Shaders)
 #. Section heading (Shaders)
 #. Setting name (Shortcuts > )
 msgid "DPID"
-msgstr ""
+msgstr "DPID"
 
 #. Setting name (Shaders > Chain Controls)
 msgid "Disable All Shaders"
@@ -3332,42 +3332,42 @@ msgstr ""
 
 #. Section description (Shaders > hdeband)
 msgid "Reduce banding in smooth gradients."
-msgstr ""
+msgstr "Omezuje pruhování v plynulých přechodech."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "S (S)"
-msgstr ""
+msgstr "S"
 
 #. Setting description (Shaders > hdeband > S (S))
 msgid ""
 "Adjust S for this shader. The default preserves the shader author's setting."
-msgstr ""
+msgstr "Nastaví parametr S. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "SI (SI)"
-msgstr ""
+msgstr "SI"
 
 #. Setting description (Shaders > hdeband > SI (SI))
 msgid ""
 "Adjust SI for this shader. The default preserves the shader author's setting."
-msgstr ""
+msgstr "Nastaví parametr SI. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "SW (SW)"
-msgstr ""
+msgstr "SW"
 
 #. Setting description (Shaders > hdeband > SW (SW))
 msgid ""
 "Adjust SW for this shader. The default preserves the shader author's setting."
-msgstr ""
+msgstr "Nastaví parametr SW. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "Radius (RADIUS)"
-msgstr ""
+msgstr "Poloměr (RADIUS)"
 
 #. Setting description (Shaders > hdeband > Radius (RADIUS))
 #. Setting description (Shaders > Guided Detail Enhance > Radius (RAD))
@@ -3382,147 +3382,155 @@ msgstr ""
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "SPARSITY (SPARSITY)"
-msgstr ""
+msgstr "Rozestup (SPARSITY)"
 
 #. Setting description (Shaders > hdeband > SPARSITY (SPARSITY))
 msgid ""
 "Adjust SPARSITY for this shader. The default preserves the shader author's "
 "setting."
-msgstr ""
+msgstr "Nastaví rozestup. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "DIRECTIONS (DIRECTIONS)"
-msgstr ""
+msgstr "Počet směrů (DIRECTIONS)"
 
 #. Setting description (Shaders > hdeband > DIRECTIONS (DIRECTIONS))
 msgid ""
 "Adjust DIRECTIONS for this shader. The default preserves the shader author's "
 "setting."
-msgstr ""
+msgstr "Nastaví počet směrů. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "RUN START (RUN_START)"
-msgstr ""
+msgstr "Začátek řady (RUN_START)"
 
 #. Setting description (Shaders > hdeband > RUN START (RUN_START))
 msgid ""
 "Adjust RUN START for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Nastaví začátek řady. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > hdeband)
 #. Setting name (Shortcuts > )
 msgid "TOLERANCE (TOLERANCE)"
-msgstr ""
+msgstr "Tolerance (TOLERANCE)"
 
 #. Setting description (Shaders > hdeband > TOLERANCE (TOLERANCE))
 msgid ""
 "Adjust TOLERANCE for this shader. The default preserves the shader author's "
 "setting."
-msgstr ""
+msgstr "Nastaví toleranci. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Section description (Shaders > neo-f3kdb)
 msgid "Reduce gradient banding with adjustable thresholds and grain."
-msgstr ""
+msgstr "Potlačuje pruhování v přechodech. Prahy a zrno lze nastavit."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "RANGE (RANGE)"
-msgstr ""
+msgstr "Rozsah (RANGE)"
 
 #. Setting description (Shaders > neo-f3kdb > RANGE (RANGE))
 msgid ""
 "Adjust RANGE for this shader. The default preserves the shader author's "
 "setting."
-msgstr ""
+msgstr "Nastaví rozsah. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Grain (GRAIN)"
-msgstr ""
+msgstr "Zrno (GRAIN)"
 
 #. Setting description (Shaders > neo-f3kdb > Grain (GRAIN))
 msgid ""
 "Adjust Grain for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Nastaví množství zrna. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "GRAD (GRAD)"
-msgstr ""
+msgstr "GRAD"
 
 #. Setting description (Shaders > neo-f3kdb > GRAD (GRAD))
 msgid ""
 "Adjust GRAD for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Nastaví parametr GRAD. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Average Threshold (THR_AVG)"
-msgstr ""
+msgstr "Práh pro průměr (THR_AVG)"
 
 #. Setting description (Shaders > neo-f3kdb > Average Threshold (THR_AVG))
 msgid ""
 "Adjust Average Threshold for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Nastaví práh pro průměr. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Maximum Threshold (THR_MAX)"
-msgstr ""
+msgstr "Práh pro maximum (THR_MAX)"
 
 #. Setting description (Shaders > neo-f3kdb > Maximum Threshold (THR_MAX))
 msgid ""
 "Adjust Maximum Threshold for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Nastaví práh pro maximum. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Middle Threshold (THR_MID)"
-msgstr ""
+msgstr "Práh pro střed (THR_MID)"
 
 #. Setting description (Shaders > neo-f3kdb > Middle Threshold (THR_MID))
 msgid ""
 "Adjust Middle Threshold for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Nastaví práh pro střed. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "Combined Threshold (THR_ALL)"
-msgstr ""
+msgstr "Společný práh (THR_ALL)"
 
 #. Setting description (Shaders > neo-f3kdb > Combined Threshold (THR_ALL))
 msgid ""
 "Adjust Combined Threshold for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Určuje, zda se použije společný práh. Výchozí hodnota odpovídá nastavení "
+"autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "AB (AB)"
-msgstr ""
+msgstr "AB"
 
 #. Setting description (Shaders > neo-f3kdb > AB (AB))
 msgid ""
 "Adjust AB for this shader. The default preserves the shader author's setting."
-msgstr ""
+msgstr "Nastaví parametr AB. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > neo-f3kdb)
 #. Setting name (Shortcuts > )
 msgid "AM (AM)"
-msgstr ""
+msgstr "AM"
 
 #. Setting description (Shaders > neo-f3kdb > AM (AM))
 msgid ""
 "Adjust AM for this shader. The default preserves the shader author's setting."
-msgstr ""
+msgstr "Nastaví parametr AM. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Section description (Shaders > Guided Detail Enhance)
 msgid "Enhance detail with guided filtering."
@@ -3562,143 +3570,172 @@ msgstr ""
 
 #. Section description (Shaders > Clarity)
 msgid "Adjust local contrast in dark and bright areas."
-msgstr ""
+msgstr "Upravuje místní kontrast v tmavých a světlých oblastech."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "SHIFT (SHIFT)"
-msgstr ""
+msgstr "Násobitel rozestupu vzorků (SHIFT)"
 
 #. Setting description (Shaders > Clarity > SHIFT (SHIFT))
 msgid ""
 "Adjust SHIFT for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Nastaví, jak daleko od středu filtr odebírá vzorky při rozostření. Výchozí "
+"hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "Shadow Strength (STRD)"
-msgstr ""
+msgstr "Síla účinku ve stínech (STRD)"
 
 #. Setting description (Shaders > Clarity > Shadow Strength (STRD))
 msgid ""
 "Adjust Shadow Strength for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Nastaví sílu úpravy místního kontrastu ve stínech. Výchozí hodnota odpovídá "
+"nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "Highlight Strength (STRL)"
-msgstr ""
+msgstr "Síla účinku ve světlech (STRL)"
 
 #. Setting description (Shaders > Clarity > Highlight Strength (STRL))
 msgid ""
 "Adjust Highlight Strength for this shader. The default preserves the shader "
 "author's setting."
 msgstr ""
+"Nastaví sílu úpravy místního kontrastu ve světlech. Výchozí hodnota odpovídá "
+"nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "BM (BM)"
-msgstr ""
+msgstr "Režim prolnutí (BM)"
 
 #. Setting description (Shaders > Clarity > BM (BM))
 msgid ""
 "Adjust BM for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Určuje, jak se úprava kontrastu prolne s původním obrazem. Výchozí hodnota "
+"odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "CD (CD)"
-msgstr ""
+msgstr "Práh zeslabení ve stínech (CD)"
 
 #. Setting description (Shaders > Clarity > CD (CD))
 msgid ""
 "Adjust CD for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Nastaví prahovou hodnotu, kolem které se účinek postupně zeslabuje směrem k "
+"tmavším tónům. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
 msgid "CL (CL)"
-msgstr ""
+msgstr "Práh zeslabení ve světlech (CL)"
 
 #. Setting description (Shaders > Clarity > CL (CL))
 msgid ""
 "Adjust CL for this shader. The default preserves the shader author's setting."
 msgstr ""
+"Nastaví prahovou hodnotu, kolem které se účinek postupně zeslabuje směrem ke "
+"světlejším tónům. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Section description (Shaders > FSRCNNX 2x)
 msgid "Neural 2x upscaling. Activates only when enlargement is sufficient."
 msgstr ""
+"Dvojnásobné zvětšení pomocí neuronové sítě. Aktivuje se pouze při "
+"dostatečném zvětšení."
 
 #. Section description (Shaders > AiUpscale Photo 2x)
 msgid "Photo-oriented neural 2x upscaling."
-msgstr ""
+msgstr "Dvojnásobné zvětšení fotografií pomocí neuronové sítě."
 
 #. Setting name (Shaders > AiUpscale Photo 2x)
 #. Setting name (Shortcuts > )
 msgid "Sharpen (SHARP)"
-msgstr ""
+msgstr "Doostření (SHARP)"
 
 #. Setting description (Shaders > AiUpscale Photo 2x > Sharpen (SHARP))
 msgid ""
 "Adjust Sharpen for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Přepíná mezi běžnou a ostřejší variantou zvětšení. Výchozí hodnota odpovídá "
+"nastavení autora shaderu."
 
 #. Section description (Shaders > RAVU Zoom AR R2)
 msgid "Adaptive upscaling with anti-ringing. Radius 2, the fastest RAVU Zoom."
 msgstr ""
+"Adaptivní zvětšování s potlačením zvlnění kolem hran. Poloměr 2. "
+"Nejrychlejší varianta RAVU Zoom."
 
 #. Section description (Shaders > RAVU Zoom R3)
 msgid "Adaptive upscaling with radius 3. More detail than R2, slower."
 msgstr ""
+"Adaptivní zvětšování s poloměrem 3. Zachovává více detailů než R2 a pracuje "
+"pomaleji."
 
 #. Section description (Shaders > RAVU Zoom AR R3)
 msgid "Radius 3 with anti-ringing. Highest RAVU quality, slowest."
 msgstr ""
+"Poloměr 3 s potlačením zvlnění kolem hran. Nabízí nejvyšší kvalitu z variant "
+"RAVU a pracuje nejpomaleji."
 
 #. Section description (Shaders > Anime4K CNN 2x M)
 msgid "For 2D animation. Neural 2x upscaling."
-msgstr ""
+msgstr "Pro 2D animaci. Dvojnásobné zvětšení pomocí neuronové sítě."
 
 #. Section description (Shaders > ArtCNN C4F16)
 msgid "For 2D animation. Initial shader compilation can take several seconds."
-msgstr ""
+msgstr "Pro 2D animaci. První kompilace shaderu může trvat několik sekund."
 
 #. Section description (Shaders > CuNNy 2x12 DS)
 msgid "For 2D animation. Neural 2x upscaling with denoising."
 msgstr ""
+"Pro 2D animaci. Dvojnásobné zvětšení pomocí neuronové sítě s potlačením šumu."
 
 #. Section description (Shaders > SSimDownscaler)
 msgid ""
 "Refine image downscaling. Requires a smaller output size; works best with "
 "Mitchell as downscaler."
 msgstr ""
+"Vylepšuje výsledek zmenšování obrazu. Vyžaduje menší rozměry výstupu a "
+"nejlépe funguje s filtrem Mitchell."
 
 #. Setting name (Shaders > SSimDownscaler)
 #. Setting name (Shortcuts > )
 msgid "Oversharp (THR)"
-msgstr ""
+msgstr "Dodatečné doostření (THR)"
 
 #. Setting description (Shaders > SSimDownscaler > Oversharp (THR))
 msgid "Extra sharpening on top of SSIM. 0 is the author's default."
 msgstr ""
+"Přidává doostření k úpravě pomocí SSIM. Výchozí hodnota podle autora je 0."
 
 #. Section description (Shaders > DPID)
 msgid "Detail-preserving downscaling. Requires a smaller output size."
-msgstr ""
+msgstr "Zmenšuje obraz se zachováním detailů. Vyžaduje menší rozměry výstupu."
 
 #. Setting name (Shaders > DPID)
 #. Setting name (Shortcuts > )
 msgid "LBD (LBD)"
-msgstr ""
+msgstr "Zvýraznění detailů (LBD)"
 
 #. Setting description (Shaders > DPID > LBD (LBD))
 msgid ""
 "Adjust LBD for this shader. The default preserves the shader author's "
 "setting."
 msgstr ""
+"Nastaví, jak výrazně se při zmenšování upřednostní vzorky, které se více "
+"liší od místní referenční barvy. Výchozí hodnota odpovídá nastavení autora "
+"shaderu."
 
 #. Category
 #. Category heading
