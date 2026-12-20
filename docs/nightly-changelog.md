@@ -7,6 +7,7 @@
 
 - SSimDownscaler_AR is now the Anti-Ringing switch of SSimDownscaler; the old file in `shaders/Custom` can be deleted
 - Frame Mixer is now directly below Enable Smooth Motion
+- Do Not Change no longer switches the display to HDR through the NVIDIA driver, which showed a washed-out picture; use Turn On for automatic HDR ([#108](https://github.com/mryx007/FrankyRenderer/issues/108))
 - Custom scaling filters are now turned on only in Custom Filters
 
 ### Fixed

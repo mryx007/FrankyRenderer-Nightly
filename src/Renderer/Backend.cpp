@@ -7,7 +7,6 @@
 #include "Renderer/D3D11PipelineState.h"
 #include "Renderer/GpuPacked422.h"
 #include "Renderer/NativeHdrDisplay.h"
-#include "Renderer/NativeHdrSwapchain.h"
 #include "Renderer/ClockStatistics.h"
 #include "Renderer/StreamInfo.h"
 #include "Renderer/StatisticsGamma.h"
@@ -344,8 +343,6 @@ struct PlaceboBackend::State
     bool stableCadence = true;
 
     NativeHdrDisplay nativeHdr;
-    NativeHdrSwapchain nativeSwapchain;
-    HMONITOR failedNativeMonitor = nullptr;
 
     // Windows HDR switch, shared with the window thread.
     std::atomic<int> displayHdrInput = 0, displayHdrState = -1;
@@ -355,9 +352,7 @@ struct PlaceboBackend::State
     ComPtr<IDXGISwapChain> OutputSwapchain()
     {
         ComPtr<IDXGISwapChain> output;
-        if (nativeSwapchain.Active())
-            nativeSwapchain.Get()->QueryInterface(IID_PPV_ARGS(&output));
-        else if (swapchain)
+        if (swapchain)
             output.Attach(pl_d3d11_swapchain_unwrap(swapchain));
         return output;
     }
@@ -451,7 +446,6 @@ struct PlaceboBackend::State
     void DestroySwapchain()
     {
         swapPending = false;
-        nativeSwapchain.Destroy();
         pl_swapchain_destroy(&swapchain);
         presentation.Reset(false);
         presentationTimed = false;
@@ -815,9 +809,7 @@ struct PlaceboBackend::State
         overlayInvertBlend.Reset();
         overlayRasterizer.Reset();
         DestroySwapchain();
-        nativeHdr.Restore();
         nativeHdr.RestoreColorimetry();
-        failedNativeMonitor = nullptr;
         pl_options_free(&options);
         if (d3d)
             pl_tex_destroy(d3d->gpu, &floatStage);
@@ -1305,7 +1297,7 @@ struct PlaceboBackend::State
         const double period = window ? MonitorPeriod(window) : 0;
         DXGI_OUTPUT_DESC1 display = {};
         bool haveDisplay = false;
-        if (swapchain || nativeSwapchain.Active())
+        if (swapchain)
             haveDisplay = OutputDesc(display);
         // Markup for StatisticsRasterizer: headings, label/value rows, colours.
         const auto heading = [&](const wchar_t* title)
@@ -1352,8 +1344,6 @@ struct PlaceboBackend::State
         }
         row(L"Window") << (window && IsZoomed(GetAncestor(window, GA_ROOT)) ? L"D3D11 maximized"
                                                                             : L"D3D11 windowed / borderless");
-        if (settings.hdrMode == 1 && !nativeHdr.Status().empty())
-            row(L"HDR output") << wide(nativeHdr.Status());
 
         heading(L"Video");
         const auto layout = Layout(description.format);
@@ -2089,49 +2079,6 @@ struct PlaceboBackend::State
         auto& hdr = color.hdr;
         hdr.scene_max[0] = hdr.scene_max[1] = hdr.scene_max[2] = hdr.scene_avg = 0;
         hdr.ootf = {};
-    }
-
-    HRESULT PresentNative(int64_t due, bool timed)
-    {
-        pl_frame target = {};
-        target.num_planes = 1;
-        target.planes[0].texture = nativeSwapchain.Target();
-        target.planes[0].components = 4;
-        for (int i = 0; i < 4; ++i)
-            target.planes[0].component_mapping[i] = i;
-        target.crop = {0, 0, float(target.planes[0].texture->params.w), float(target.planes[0].texture->params.h)};
-        target.repr.sys = PL_COLOR_SYSTEM_RGB;
-        target.repr.levels = PL_COLOR_LEVELS_FULL;
-        target.repr.alpha = PL_ALPHA_INDEPENDENT;
-        target.color = pl_color_space_hdr10;
-        target.color.hdr = image.color.hdr;
-        ApplyHdr10PlusPreference(target.color);
-#ifdef PLACEBO_TEST_PRESENT_PIXELS
-        if (presentColorProbe)
-            presentColorProbe(target.color);
-#endif
-        LARGE_INTEGER begin = {}, end = {}, frequency = {};
-        QueryPerformanceFrequency(&frequency);
-        renderGpu.Begin(d3d->device, context.Get());
-        QueryPerformanceCounter(&begin);
-        const bool rendered = Render(target, true, true);
-        QueryPerformanceCounter(&end);
-        renderGpu.End(context.Get());
-        if (!rendered)
-            return E_FAIL;
-        renderCpu.Add(GetTickCount64(), 1000. * (end.QuadPart - begin.QuadPart) / frequency.QuadPart);
-        renderProbe.Record(GetTickCount64(), renderCpu.last);
-        TraceRender(GetTickCount64());
-        QueryPerformanceCounter(&begin);
-        const HRESULT result = nativeSwapchain.Submit();
-        QueryPerformanceCounter(&end);
-        presentCpu.Add(GetTickCount64(), 1000. * (end.QuadPart - begin.QuadPart) / frequency.QuadPart);
-        if (FAILED(result))
-            return result;
-        outputTextureFormat = 10;
-        MeasurePresentation(due, timed);
-        RepaintPending();
-        return S_OK;
     }
 
     // After a render with user shaders: how the main scaler ran and which
@@ -3320,9 +3267,6 @@ HRESULT PlaceboBackend::SetWindow(HWND window)
     if (s.window != window)
     {
         s.DestroySwapchain();
-        if (!s.nativeHdr.Restore())
-            return E_FAIL;
-        s.failedNativeMonitor = nullptr;
         s.window = window;
     }
     return S_OK;
@@ -4089,39 +4033,6 @@ HRESULT PlaceboBackend::Present(bool holdSwap)
         s.displayHdrListener();
     if (s.displayHdrRebuild.exchange(false) && s.swapchain)
         s.DestroySwapchain();
-    // Turning Windows HDR on replaces the driver session: Windows then knows
-    // about HDR and keeps the picture right under overlapping windows.
-    const bool nativeWanted = s.settings.hdrMode == 1 && s.settings.hdrPassthrough && !s.settings.windowsHdrToggle &&
-                              pl_color_space_is_hdr(&s.image.color);
-    if (!nativeWanted || (s.nativeHdr.Monitor() && s.nativeHdr.Monitor() != monitor))
-    {
-        if (s.nativeHdr.Active())
-            Trace("HDR leave monitor=%p next=%p wanted=%d swapchain=%d",
-                  s.nativeHdr.Monitor(),
-                  monitor,
-                  nativeWanted,
-                  s.nativeSwapchain.Active());
-        if (s.nativeSwapchain.Active())
-            s.DestroySwapchain();
-        if (!s.nativeHdr.Restore())
-            return E_FAIL;
-        s.failedNativeMonitor = nullptr;
-    }
-    if (nativeWanted && s.failedNativeMonitor != monitor && s.nativeHdr.Select(monitor).Supported())
-    {
-        RECT bounds = {};
-        if (!GetClientRect(s.window, &bounds) || bounds.right <= 0 || bounds.bottom <= 0)
-            return S_FALSE;
-        if (s.swapchain)
-            s.DestroySwapchain();
-        s.nativeHdr.SignalBt2020(monitor, false);
-        HRESULT result = s.nativeSwapchain.Ensure(s.d3d, s.window, bounds.right, bounds.bottom, s.FramesInFlight());
-        if (SUCCEEDED(result) && s.nativeHdr.Activate(monitor, s.image.color))
-            return s.PresentNative(due, timed);
-        s.failedNativeMonitor = monitor;
-        s.nativeSwapchain.Destroy();
-        s.nativeHdr.Restore();
-    }
     if (!s.swapchain)
     {
         pl_d3d11_swapchain_params params = {};
@@ -4465,12 +4376,6 @@ HRESULT PlaceboBackend::TryPresent(bool blackWhenEmpty)
     // Stopped: the desktop goes back to its own colorimetry.
     if (blackWhenEmpty && !s.valid)
         s.nativeHdr.SignalBt2020(nullptr, false);
-    if (blackWhenEmpty && !s.valid && s.nativeHdr.Active())
-    {
-        s.DestroySwapchain();
-        if (!s.nativeHdr.Restore())
-            return E_FAIL;
-    }
     if (!blackWhenEmpty || s.valid || !s.swapchain || !s.window)
         return Present();
     // A stopped renderer has no valid image, but still owns a DXGI surface.
@@ -4514,7 +4419,7 @@ bool PlaceboBackend::PaintLoadingBackground(HDC dc)
 {
     auto& s = *state;
     std::unique_lock guard(s.lock, std::try_to_lock);
-    if (!guard.owns_lock() || s.swapchain || s.nativeSwapchain.Active() || !s.window || !dc)
+    if (!guard.owns_lock() || s.swapchain || !s.window || !dc)
         return false;
     RECT client = {};
     if (!GetClientRect(s.window, &client))

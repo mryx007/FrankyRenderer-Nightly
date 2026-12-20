@@ -14,7 +14,7 @@ Bundled source notices take precedence for their respective components. The rend
 
 ## NVIDIA NVAPI
 
-The optional NVIDIA HDR10 driver interface uses the public NVAPI definitions under the MIT license. The driver-provided nvapi64.dll is loaded from Windows; no NVIDIA runtime DLL is bundled. See `licenses/nvapi/`.
+The optional NVIDIA driver interface (BT.2020 colorimetry over HDMI) uses the public NVAPI definitions under the MIT license. The driver-provided nvapi64.dll is loaded from Windows; no NVIDIA runtime DLL is bundled. See `licenses/nvapi/`.
 
 ## NVIDIA driver video processing
 

@@ -19,7 +19,6 @@ inline constexpr Place Table[] = {
     {L"Display", L"Signal", L"Display"},
     {L"Display", L"Output", L"Display"},
     {L"Display", L"Window", L"Display"},
-    {L"Display", L"HDR output", L"Display"},
     {L"Video", L"Source", L"Video"},
     {L"Video", L"Format", L"Video"},
     {L"Video", L"HDR", L"Video"},
