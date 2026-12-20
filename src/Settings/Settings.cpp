@@ -367,11 +367,19 @@ PlaceboSettings LoadSettings(const std::wstring& display)
     Bool(key, L"DisplayModeSwitch", settings.displayModeSwitch);
     String(key, L"DisplayModes", settings.displayModes);
     Float(key, L"DisplayModeDelay", settings.displayModeDelay);
+    // Saved under a new name since Turn On became the default. A value only
+    // under the old name was saved before; see the end of this function.
+    bool oldHdrSwitch = false;
+    for (const wchar_t* name : {L"WindowsHdrSwitch", L"WindowsHdrToggle"})
     {
         DWORD toggle = 0, type = 0, bytes = 4;
-        if (key.Query(L"WindowsHdrToggle", &type, reinterpret_cast<BYTE*>(&toggle), &bytes) == ERROR_SUCCESS &&
-            type == REG_DWORD && bytes == 4 && toggle <= 4)
+        if (key.Query(name, &type, reinterpret_cast<BYTE*>(&toggle), &bytes) == ERROR_SUCCESS && type == REG_DWORD &&
+            bytes == 4 && toggle <= 4)
+        {
             settings.windowsHdrToggle = static_cast<int>(toggle);
+            oldHdrSwitch = !wcscmp(name, L"WindowsHdrToggle");
+            break;
+        }
     }
     Float(key, L"SharpenStrength", settings.sharpenStrength);
     Float(key, L"MotionThreshold", settings.motionThreshold);
@@ -559,6 +567,10 @@ PlaceboSettings LoadSettings(const std::wstring& display)
     if (settings.hdrLutEnabled && !settings.hdrLutPath[0])
         settings.hdrLutEnabled = FALSE;
     NormalizeLegacyHdrSettings(settings);
+    // Passthrough with Do Not Change used to switch the display to HDR through
+    // the NVIDIA driver (removed, issue 108). Windows HDR does that now, once.
+    if (oldHdrSwitch && settings.hdrMode == 1 && settings.windowsHdrToggle == 0)
+        settings.windowsHdrToggle = 2;
     if (FAILED(ValidateSettings(settings)))
         return Salvage(settings);
     return settings;
@@ -847,7 +859,8 @@ static HRESULT WriteSettings(const PlaceboSettings& s)
     save(L"DisplayModeSwitch", REG_DWORD, &s.displayModeSwitch, 4);
     save(L"DisplayModes", REG_SZ, s.displayModes, static_cast<DWORD>((wcslen(s.displayModes) + 1) * 2));
     save(L"DisplayModeDelay", REG_BINARY, &s.displayModeDelay, 4);
-    save(L"WindowsHdrToggle", REG_DWORD, &s.windowsHdrToggle, 4);
+    save(L"WindowsHdrSwitch", REG_DWORD, &s.windowsHdrToggle, 4);
+    save(L"WindowsHdrToggle", REG_DWORD, &s.windowsHdrToggle, 4); // read by older versions
     save(L"SharpenStrength", REG_BINARY, &s.sharpenStrength, 4);
     save(L"MotionThreshold", REG_BINARY, &s.motionThreshold, 4);
     save(L"PeakDetect", REG_DWORD, &s.peakDetect, 4);

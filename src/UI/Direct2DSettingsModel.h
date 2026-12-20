@@ -753,15 +753,18 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             s.hdrPassthrough = int(v) != 2;
         };
         c.controls.push_back(std::move(mode));
-        c.controls.push_back(D2DChoice(s,
-                                       L"Switch Windows HDR",
-                                       &s.windowsHdrToggle,
-                                       {{0, L"Do Not Change"},
-                                        {1, L"Turn On in Fullscreen"},
-                                        {2, L"Turn On"},
-                                        {3, L"Turn On/Off in Fullscreen"},
-                                        {4, L"Turn On/Off"}},
-                                       L"Turns Windows HDR on or off for playback and restores it afterwards."));
+        auto hdrSwitch = D2DChoice(s,
+                                   L"Switch Windows HDR",
+                                   &s.windowsHdrToggle,
+                                   {{0, L"Do Not Change"},
+                                    {1, L"Turn On in Fullscreen"},
+                                    {2, L"Turn On"},
+                                    {3, L"Turn On/Off in Fullscreen"},
+                                    {4, L"Turn On/Off"}},
+                                   L"Turns Windows HDR on or off for playback and restores it afterwards.");
+        // SDR output needs no Windows HDR, unless RTX Video HDR is on.
+        hdrSwitch.enabled = [&s] { return s.hdrMode != 2 || s.rtxHdr; };
+        c.controls.push_back(std::move(hdrSwitch));
         auto peak = D2DNumber(s, L"HDR Target Peak (0 = Auto)", &s.hdrNits, 0, 10000, 1);
         // Values between 0 and 80 nits are not valid peaks; skip them.
         peak.set = [&s](float v) { s.hdrNits = v > 0 && v < 80 ? (v < s.hdrNits ? 0.f : 80.f) : v; };

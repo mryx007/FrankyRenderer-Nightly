@@ -324,6 +324,31 @@ int main()
                     "registry settings left beside a copied file are moved to the backup");
         }
 
+        // Issue 108: Passthrough with Do Not Change saved by an older version
+        // becomes Turn On once; other modes and a choice saved since stay.
+        {
+            const auto load = [&](int mode, bool oldOnly)
+            {
+                // Own profile each time: a save within 2 s skips unchanged values.
+                const auto hdr = DisplayProfiles::Hash(L"test:hdr switch " + std::to_wstring(mode * 2 + oldOnly));
+                PlaceboSettings s;
+                wcscpy_s(s.displayProfile, hdr.c_str());
+                s.hdrMode = mode;
+                s.hdrPassthrough = mode != 2;
+                s.windowsHdrToggle = 0;
+                Require(SUCCEEDED(SaveSettings(s)), "save HDR switch");
+                SettingsStore::Key key;
+                Require(SettingsStore::Open(DisplayProfiles::Key(hdr), key) == ERROR_SUCCESS, "open HDR switch");
+                if (oldOnly)
+                    key.Delete(L"WindowsHdrSwitch");
+                return LoadSettings(hdr).windowsHdrToggle;
+            };
+            Require(PlaceboSettings{}.windowsHdrToggle == 2, "Turn On is the default");
+            Require(load(1, true) == 2, "old Passthrough with Do Not Change becomes Turn On");
+            Require(load(2, true) == 0, "old tone mapping keeps Do Not Change");
+            Require(load(1, false) == 0, "Do Not Change saved since is kept");
+        }
+
         // Without a place for the file, changes go to the registry.
         SettingsStore::Flush();
         std::filesystem::remove(ini);
@@ -342,7 +367,7 @@ int main()
         puts(
             "PASS settings file: registry takeover with backup, crash notes kept, readable values and blocks, "
             "earlier hex layout converted, grouped writes, "
-            "hand edits, newer layout kept, delete gives defaults, profile lines, export and import of the file, copied file, registry "
+            "hand edits, newer layout kept, HDR switch taken over once, delete gives defaults, profile lines, export and import of the file, copied file, registry "
             "fallback");
     }
     catch (const std::exception& error)

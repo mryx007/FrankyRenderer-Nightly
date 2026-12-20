@@ -172,6 +172,15 @@ int wmain()
         tone.set(1);
         Require(s.toneMapping == 1 && tone.choices[1].label == L"Spline", "Spline index");
         tone.reset();
+        auto& hdrSwitch = find(L"HDR & Color Mapping", L"HDR Output", L"Switch Windows HDR");
+        s.hdrMode = 2;
+        s.rtxHdr = FALSE;
+        Require(!hdrSwitch.Enabled(), "Switch Windows HDR greyed out with SDR output");
+        s.rtxHdr = TRUE;
+        Require(hdrSwitch.Enabled(), "Switch Windows HDR active for RTX Video HDR");
+        s.rtxHdr = FALSE;
+        s.hdrMode = 1;
+        Require(hdrSwitch.Enabled(), "Switch Windows HDR active with Passthrough");
         auto& scaler = find(L"Scaling", L"Filters", L"Image Upscaler");
         auto& rtx = find(L"Scaling", L"Filters", L"RTX Video Super Resolution");
         Require(!rtx.headerToggle && !s.rtxSuperResolution, "RTX filter row defaults off");
