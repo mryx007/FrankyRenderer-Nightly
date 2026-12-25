@@ -957,8 +957,8 @@ msgid ""
 "content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
 "맞춤은 모든 활성 콘텐츠를 유지합니다. 채우기 기능은 출력 내용을 덮고 이미지 "
-"내용을 자를 수 있습니다."
-" \"작은 검은 띠만 채우기\"는 잘리는 부분이 5% 이하일 때만 화면을 채웁니다."
+"내용을 자를 수 있습니다. \"작은 검은 띠만 채우기\"는 잘리는 부분이 5% 이하일 "
+"때만 화면을 채웁니다."
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )

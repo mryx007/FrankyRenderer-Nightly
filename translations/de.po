@@ -980,8 +980,8 @@ msgid ""
 "content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
 "Einpassen erhält den gesamten aktiven Inhalt. Ausfüllen bedeckt die "
-"Ausgabefläche und kann Bildinhalte abschneiden."
-" „Nur kleine Balken füllen“ füllt nur bei einem Verlust von höchstens 5 %."
+"Ausgabefläche und kann Bildinhalte abschneiden. „Nur kleine Balken füllen“ "
+"füllt nur bei einem Verlust von höchstens 5 %."
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
