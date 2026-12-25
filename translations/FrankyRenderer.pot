@@ -838,7 +838,7 @@ msgid "Zoom Mode"
 msgstr ""
 
 #. Setting description (Processing > Detection & Zoom > Zoom Mode)
-msgid "Fit keeps all active content. Fill covers the output and can crop image content."
+msgid "Fit keeps all active content. Fill covers the output and can crop image content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
@@ -849,6 +849,11 @@ msgstr ""
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
 msgid "Fill (May Crop Content)"
+msgstr ""
+
+#. Choice (Processing > Detection & Zoom > Zoom Mode)
+#. Setting name (Shortcuts > )
+msgid "Fill Small Bars Only"
 msgstr ""
 
 #. Setting name (Processing > Detection & Zoom)

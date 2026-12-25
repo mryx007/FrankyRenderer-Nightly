@@ -970,10 +970,11 @@ msgstr "Режим масштабирования"
 #. Setting description (Processing > Detection & Zoom > Zoom Mode)
 msgid ""
 "Fit keeps all active content. Fill covers the output and can crop image "
-"content."
+"content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
 "«Вписать» сохраняет всё активное содержимое. «Заполнить» покрывает вывод и "
 "может обрезать содержимое изображения."
+" «Заполнять только малые полосы» заполняет экран, если обрезается не более 5 %."
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
@@ -984,6 +985,11 @@ msgstr "Вписать (сохранить всё содержимое)"
 #. Setting name (Shortcuts > )
 msgid "Fill (May Crop Content)"
 msgstr "Заполнить (может обрезать содержимое)"
+
+#. Choice (Processing > Detection & Zoom > Zoom Mode)
+#. Setting name (Shortcuts > )
+msgid "Fill Small Bars Only"
+msgstr "Заполнять только малые полосы"
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )

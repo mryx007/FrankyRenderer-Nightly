@@ -43,6 +43,20 @@ MapVideoContent(const pl_rect2df& source, const pl_rect2df& target, const RECT& 
             std::lerp(target.y0, target.y1, bounds.y1)};
 }
 
+// Fill Small Bars Only: how much larger the fitted picture must be to cover the
+// output, or 1 when more than 5 % of it would be lost. edgeX and edgeY are the
+// shares of the picture that may still be bar, the detector's safety margin.
+inline float SmallBarsZoom(float width, float height, float outputWidth, float outputHeight, float edgeX, float edgeY)
+{
+    width *= 1.f - edgeX;
+    height *= 1.f - edgeY;
+    if (width <= 0 || height <= 0 || outputWidth <= 0 || outputHeight <= 0)
+        return 1.f;
+    const float zoom = std::max(outputWidth / width, outputHeight / height);
+    const float kept = (outputWidth * outputHeight) / (width * height * zoom * zoom);
+    return zoom > 1.f && kept >= .95f ? zoom : 1.f;
+}
+
 // Move the picture, preserving its scale and the player's horizontal geometry.
 inline void AlignImageVertically(
     pl_rect2df& target, const pl_rect2df& source, const RECT& active, int rotation, int position, float outputHeight)

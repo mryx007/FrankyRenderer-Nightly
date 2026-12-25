@@ -2485,8 +2485,8 @@ struct PlaceboBackend::State
         if (autoZoom)
             target.crop = {0, 0, float(target.planes[0].texture->params.w), float(target.planes[0].texture->params.h)};
         float width = target.crop.x1 - target.crop.x0, height = target.crop.y1 - target.crop.y0;
-        const bool fill =
-            autoZoom && settings.blackBars.zoom == 1 && (relocateSubtitles || !blackBars.detector.subtitleProtection);
+        const bool mayFill = autoZoom && (relocateSubtitles || !blackBars.detector.subtitleProtection);
+        const bool fill = mayFill && settings.blackBars.zoom == 1;
         // MPC-HC and MPC-BE compute the video rectangle themselves, with the
         // aspect ratio, an override, stretching and zoom, like for MPC Video
         // Renderer, also for a turned picture (issue 113); draw exactly into
@@ -2508,6 +2508,27 @@ struct PlaceboBackend::State
             float pad = (height - width / aspect) * .5f;
             target.crop.y0 += pad;
             target.crop.y1 -= pad;
+        }
+        if (mayFill && settings.blackBars.zoom == 2)
+        {
+            const auto edge = [&](bool cropped, int size, int probe, float shown)
+            { return cropBars && cropped ? 2.f * BlackBarDetector::SafetyMargin(size, probe) / shown : 0.f; };
+            float edgeX = edge(contentBounds.left > 0 || contentBounds.right < description.width,
+                               description.width,
+                               BlackBarAnalysis::MaxWidth,
+                               image.crop.x1 - image.crop.x0);
+            float edgeY = edge(contentBounds.top > 0 || contentBounds.bottom < description.height,
+                               description.height,
+                               BlackBarAnalysis::MaxHeight,
+                               image.crop.y1 - image.crop.y0);
+            if (rotation % 180)
+                std::swap(edgeX, edgeY);
+            const float w = target.crop.x1 - target.crop.x0, h = target.crop.y1 - target.crop.y0;
+            const float grow = (SmallBarsZoom(w, h, width, height, edgeX, edgeY) - 1.f) * .5f;
+            target.crop.x0 -= w * grow;
+            target.crop.x1 += w * grow;
+            target.crop.y0 -= h * grow;
+            target.crop.y1 += h * grow;
         }
         if (windowGeometry && TraceEnabled())
         {

@@ -977,10 +977,11 @@ msgstr "Mode de zoom"
 #. Setting description (Processing > Detection & Zoom > Zoom Mode)
 msgid ""
 "Fit keeps all active content. Fill covers the output and can crop image "
-"content."
+"content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
 "« Ajuster » conserve tout le contenu actif. « Remplir » couvre la sortie et "
 "peut rogner l'image."
+" « Remplir les petites bandes seulement » remplit si la partie rognée ne dépasse pas 5 %."
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
@@ -991,6 +992,11 @@ msgstr "Ajuster (conserver tout le contenu)"
 #. Setting name (Shortcuts > )
 msgid "Fill (May Crop Content)"
 msgstr "Remplir (peut rogner le contenu)"
+
+#. Choice (Processing > Detection & Zoom > Zoom Mode)
+#. Setting name (Shortcuts > )
+msgid "Fill Small Bars Only"
+msgstr "Remplir les petites bandes seulement"
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )

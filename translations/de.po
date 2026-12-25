@@ -977,10 +977,11 @@ msgstr "Zoommodus"
 #. Setting description (Processing > Detection & Zoom > Zoom Mode)
 msgid ""
 "Fit keeps all active content. Fill covers the output and can crop image "
-"content."
+"content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
 "Einpassen erhält den gesamten aktiven Inhalt. Ausfüllen bedeckt die "
 "Ausgabefläche und kann Bildinhalte abschneiden."
+" „Nur kleine Balken füllen“ füllt nur bei einem Verlust von höchstens 5 %."
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
@@ -991,6 +992,11 @@ msgstr "Einpassen (gesamten Inhalt erhalten)"
 #. Setting name (Shortcuts > )
 msgid "Fill (May Crop Content)"
 msgstr "Ausfüllen (kann Inhalt abschneiden)"
+
+#. Choice (Processing > Detection & Zoom > Zoom Mode)
+#. Setting name (Shortcuts > )
+msgid "Fill Small Bars Only"
+msgstr "Nur kleine Balken füllen"
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )

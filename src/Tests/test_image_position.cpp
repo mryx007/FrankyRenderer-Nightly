@@ -1,6 +1,7 @@
 #include "Renderer/Backend.h"
 #include "Renderer/ImagePosition.h"
 #include "Settings/SettingsIni.h"
+#include <array>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -40,6 +41,68 @@ int main(int argc, char** argv)
         Require(bottom.y1 == 160 && bottom.y0 == 52, "rotated bottom alignment");
         AlignImageVertically(bottom, source, active, angle, 2, 160);
         Require(bottom.y0 == 0 && bottom.y1 == 108, "top alignment does not resize");
+    }
+    {
+        // Fill Small Bars Only (issue 120) on a 3440x1440 screen: near ratios
+        // fill it, others keep every pixel; the safety margin is hidden too.
+        const auto zoom = [](float ratio, float w, float h, float edge = 0)
+        { return SmallBarsZoom(std::min(w, h * ratio), std::min(h, w / ratio), w, h, 0, edge); };
+        Require(std::abs(zoom(2.35f, 3440, 1440) - 1.0166f) < .001f, "2.35:1 fills 3440x1440");
+        Require(std::abs(zoom(2.4f, 3440, 1440) - 1.0047f) < .001f, "2.40:1 fills 3440x1440");
+        Require(zoom(2.2f, 3440, 1440) == 1 && zoom(16 / 9.f, 3440, 1440) == 1, "large side bars stay");
+        Require(zoom(1.85f, 3840, 2160) > 1.03f && zoom(2.f, 3840, 2160) == 1, "1.85:1 fills a 16:9 screen, 2:1 not");
+        Require(zoom(16 / 9.f, 3840, 2160) == 1, "a picture that fits stays as it is");
+        Require(zoom(3440 / 1440.f, 3440, 1440, .01f) > 1.01f, "the safety margin is hidden");
+        PlaceboSettings saved;
+        saved.blackBars.zoom = 2;
+        Require(SUCCEEDED(ValidateSettings(saved)), "Fill Small Bars Only is valid");
+        Require(SettingsIni::Parse(SettingsIni::Serialize(saved)).blackBars.zoom == 2, "zoom INI round trip");
+        saved.blackBars.zoom = 3;
+        Require(FAILED(ValidateSettings(saved)), "unknown zoom mode rejected");
+
+        constexpr int w = 640, h = 360, top = 48;
+        VideoFrame frame;
+        frame.width = frame.stride = w;
+        frame.height = h;
+        frame.aspectX = 16;
+        frame.aspectY = 9;
+        frame.color = pl_color_space_bt709;
+        std::vector<uint8_t> source(w * h * 3 / 2, 128), pixels;
+        std::fill(source.begin(), source.begin() + w * h, uint8_t(16));
+        std::fill(source.begin() + w * top, source.begin() + w * (h - top), uint8_t(110));
+        // The black pixels at the left, top, right and bottom edge.
+        const auto bars = [&](int mode, int outW, int outH)
+        {
+            PlaceboBackend backend;
+            RenderSettings settings;
+            settings.peakDetect = settings.colorAdjustment = false;
+            settings.blackBars.enabled = settings.blackBars.crop = TRUE;
+            settings.blackBars.zoom = mode;
+            Require(SUCCEEDED(backend.SetSettings(settings)), "zoom mode settings");
+            Require(SUCCEEDED(backend.Upload(frame, source.data(), source.size())), "upload zoom mode video");
+            for (const auto until = GetTickCount64() + 5000; !backend.BlackBars().measured && GetTickCount64() < until;)
+                Require(SUCCEEDED(backend.RenderOffscreen(outW, outH, pixels)), "zoom mode measuring");
+            Require(backend.BlackBars().measured && SUCCEEDED(backend.RenderOffscreen(outW, outH, pixels)),
+                    "zoom mode picture");
+            const auto lit = [&](int x, int y) { return pixels[(size_t(y) * outW + x) * 4 + 1] > 80; };
+            int l = 0, t = 0, r = 0, b = 0;
+            while (l < outW / 2 && !lit(l, outH / 2))
+                ++l;
+            while (r < outW / 2 && !lit(outW - 1 - r, outH / 2))
+                ++r;
+            while (t < outH / 2 && !lit(outW / 2, t))
+                ++t;
+            while (b < outH / 2 && !lit(outW / 2, outH - 1 - b))
+                ++b;
+            printf("zoom mode %d at %dx%d: bars L %d, T %d, R %d, B %d\n", mode, outW, outH, l, t, r, b);
+            return std::array<int, 4>{l, t, r, b};
+        };
+        const std::array<int, 4> none = {};
+        Require(bars(0, 1000, 424) != none, "Fit keeps small bars");
+        Require(bars(2, 1000, 424) == none, "Fill Small Bars Only hides small bars");
+        Require(bars(1, 640, 360)[1] <= 4, "Fill covers a 16:9 screen up to the safety margin");
+        Require(bars(2, 640, 360) == bars(0, 640, 360), "Fill Small Bars Only keeps large bars like Fit");
+        puts("PASS Fill Small Bars Only");
     }
     for (const bool overTop : {false, true})
     {

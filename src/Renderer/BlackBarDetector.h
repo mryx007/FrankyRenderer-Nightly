@@ -294,6 +294,13 @@ class BlackBarDetector
         return measured ? crop : RECT{0, 0, w, h};
     }
 
+    // Rows or columns of bar the crop can leave at a cropped edge: the safety
+    // margin and the partly lit probe pixel, plus the rounding.
+    static float SafetyMargin(int source, int probe)
+    {
+        return 2.f * source / std::max(1, std::min(source, probe)) + 1.f;
+    }
+
     bool Observe(const uint8_t* pixels,
                  int w,
                  int h,
