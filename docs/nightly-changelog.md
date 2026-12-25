@@ -7,6 +7,7 @@
 
 ### Changed
 
+- Better deinterlacing with Bwdif: less flicker, cleaner edges and news tickers ([#117](https://github.com/mryx007/FrankyRenderer/issues/117))
 - SSimDownscaler_AR is now the Anti-Ringing switch of SSimDownscaler; the old file in `shaders/Custom` can be deleted
 - Frame Mixer is now directly below Enable Smooth Motion
 - Custom scaling filters are now turned on only in Custom Filters
