@@ -4,3 +4,5 @@
 ### Changed
 
 ### Fixed
+- Dolby Vision Profile 7: no black picture or failed start with some MKV, MP4 and M2TS files and UHD Blu-ray ISOs ([#118](https://github.com/mryx007/FrankyRenderer/issues/118))
+- Dolby Vision Profile 7: no stutter when the drive is briefly slow ([#118](https://github.com/mryx007/FrankyRenderer/issues/118))

@@ -30,6 +30,7 @@ CHECKS = [
     ("content_profiles", ROOT),
     ("stream_info", SRC),
     ("load_meter", SRC),
+    ("packet_ahead", SRC),
 ]
 
 
