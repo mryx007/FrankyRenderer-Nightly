@@ -904,8 +904,8 @@ msgid ""
 "Fit keeps all active content. Fill covers the output and can crop image "
 "content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
-"适应模式保留所有有效内容。填充模式覆盖整个输出画面，但可能裁剪图像内容。"
-"“仅填充小黑边”仅在裁剪不超过 5% 时填满画面。"
+"适应模式保留所有有效内容。填充模式覆盖整个输出画面，但可能裁剪图像内容。“仅填"
+"充小黑边”仅在裁剪不超过 5% 时填满画面。"
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )

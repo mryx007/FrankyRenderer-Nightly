@@ -956,8 +956,8 @@ msgid ""
 "content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
 "「フィット」は有効な映像をすべて維持します。「フィル」は出力領域全体を埋める"
-"ため、映像の一部が切り抜かれることがあります。"
-"「小さな黒帯のみ埋める」は、切り抜きが5%以下の場合だけ画面を埋めます。"
+"ため、映像の一部が切り抜かれることがあります。「小さな黒帯のみ埋める」は、切"
+"り抜きが5%以下の場合だけ画面を埋めます。"
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )

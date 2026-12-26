@@ -980,8 +980,8 @@ msgid ""
 "content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
 "« Ajuster » conserve tout le contenu actif. « Remplir » couvre la sortie et "
-"peut rogner l'image."
-" « Remplir les petites bandes seulement » remplit si la partie rognée ne dépasse pas 5 %."
+"peut rogner l'image. « Remplir les petites bandes seulement » remplit si la "
+"partie rognée ne dépasse pas 5 %."
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )

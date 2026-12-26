@@ -966,8 +966,8 @@ msgid ""
 "content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
 "Přizpůsobení zachová celý aktivní obraz. Vyplnění pokryje celou výstupní "
-"plochu a může část obrazu oříznout."
-" „Vyplnit jen malé pruhy“ vyplní obraz, pokud se ořízne nejvýše 5 %."
+"plochu a může část obrazu oříznout. „Vyplnit jen malé pruhy“ vyplní obraz, "
+"pokud se ořízne nejvýše 5 %."
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
