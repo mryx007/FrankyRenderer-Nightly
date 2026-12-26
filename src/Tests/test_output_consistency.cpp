@@ -84,6 +84,7 @@ struct Case
     bool hdrSource = false;
     int hdrMode = 2;
     bool dither = false; // the default Blue Noise dithering instead of none
+    float layer = -1;    // opacity of a subtitle layer over the whole picture, -1: none
     RenderSettings settings;
 };
 
@@ -149,6 +150,18 @@ Output Render(const Case& test, int outputFormat)
     const auto data = Picture(test.hdrSource);
     if (FAILED(b.Upload(f, data.data(), data.size())))
         return out;
+    if (test.layer >= 0)
+        b.SetOverlayPainter(
+            [&](ID3D11Device*, ID3D11DeviceContext* context, int, int, const RECT&)
+            {
+                ComPtr<ID3D11RenderTargetView> view;
+                context->OMGetRenderTargets(1, &view, nullptr);
+                if (!view)
+                    return E_FAIL;
+                const float a = test.layer, colour[4] = {.6f * a, .4f * a, .2f * a, a}; // premultiplied
+                context->ClearRenderTargetView(view.Get(), colour);
+                return S_OK;
+            });
     pl_color_space target = {};
     b.SetPresentColorProbeForTest([&](const pl_color_space& color) { target = color; });
     std::vector<std::array<double, 3>> raw(PatchCount);
@@ -391,6 +404,27 @@ int main()
             failures += Compare(test, "10-bit", ten, "8-bit", eight);
         failures += Compare(test, "10-bit", ten, "16-bit", sixteen);
     }
+
+    // A subtitle layer must look the same with TV and PC levels: its transparent
+    // parts once raised black from 16 to 32 (issue 121).
+    for (float layer : {0.f, .5f, 1.f})
+        for (int format : {1, 2})
+        {
+            Case pc, tv;
+            pc.name = tv.name = "Subtitle layer " + std::to_string(int(layer * 100)) + " % opaque, " +
+                                (format == 1 ? "8-bit" : "10-bit");
+            pc.layer = tv.layer = layer;
+            pc.settings.outputLevels = 1;
+            tv.settings.outputLevels = 2;
+            const auto a = Render(pc, format), b = Render(tv, format);
+            if (a.ok && b.ok)
+                failures += Compare(tv, "PC levels", a, "TV levels", b);
+            else
+            {
+                printf("FAIL %-44s could not render\n", tv.name.c_str());
+                ++failures;
+            }
+        }
 
     // Auto follows the bits Windows sends to the display (SDR only): on an
     // 8-bit display it renders and dithers 8-bit, otherwise it keeps 10-bit.

@@ -2424,6 +2424,11 @@ struct PlaceboBackend::State
         // A float output has no levels; the driver applies its own range.
         if (settings.outputLevels && target.planes[0].texture->params.format->type != PL_FMT_FLOAT)
             target.repr.levels = settings.outputLevels == 1 ? PL_COLOR_LEVELS_FULL : PL_COLOR_LEVELS_LIMITED;
+        // With the default premultiplied alpha libplacebo adds the black offset
+        // of 16 to transparent parts of the subtitle layer too, which raised
+        // the whole picture (issue 121).
+        if (target.repr.levels == PL_COLOR_LEVELS_LIMITED)
+            target.repr.alpha = PL_ALPHA_INDEPENDENT;
         if (settings.displayDepth)
         {
             const auto fmt = target.planes[0].texture->params.format;
