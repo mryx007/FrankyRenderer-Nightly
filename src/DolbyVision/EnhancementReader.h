@@ -45,7 +45,7 @@ class EnhancementReader
     Layer enhancement;
     int video = -1, lengthSize = 0;
     bool ended = false, needKeyframe = false, positioned = false;
-    bool separateTrack = false;
+    bool separateTrack = false, hdr10Plus = false;
     LONGLONG origin = 0, layerStart = 0, lastRequested = -1;
     std::vector<LONGLONG> origins; // possible ones, until the first picture decides
     int64_t newest = INT64_MIN;
@@ -98,6 +98,13 @@ class EnhancementReader
                 inspect(begin, size);
         }
         return result;
+    }
+
+    // An HDR10+ message (ITU-T T.35: USA, Samsung, application 4) in an SEI NAL unit.
+    static bool IsHdr10Plus(const uint8_t* nal, size_t size)
+    {
+        static constexpr uint8_t start[] = {0xb5, 0x00, 0x3c, 0x00, 0x01, 0x04};
+        return std::search(nal, nal + size, std::begin(start), std::end(start)) != nal + size;
     }
 
     void Push(AVPacket* value, int lengths)
@@ -261,6 +268,8 @@ class EnhancementReader
                     }
                     else if (type == 62)
                         Append(data, nal, size);
+                    else if (type == 39 && !hdr10Plus)
+                        hdr10Plus = IsHdr10Plus(nal, size);
                     offset += size;
                 }
                 check(!data.empty(), "EL payload required");
@@ -451,6 +460,12 @@ class EnhancementReader
     std::optional<LONGLONG> Origin() const
     {
         return origins.size() > 1 ? std::nullopt : std::optional(origin);
+    }
+
+    // The base layer in the same track carries HDR10+ (a separate track is not read).
+    bool Hdr10Plus() const
+    {
+        return hdr10Plus;
     }
 
     bool MetadataOnly() const

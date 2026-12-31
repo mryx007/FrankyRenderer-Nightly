@@ -68,6 +68,9 @@ int main()
         source = {true, true, 7, Layer::FEL, 6};
         Require(Status(source, true, true, true).find(L"Profile 7 (FEL)") != std::wstring::npos,
                 "Profile 7 has no sub-profile");
+        source.hdr10Plus = true;
+        Require(Status(source, true, true, true).find(L"Profile 7 (FEL) / HDR10+") != std::wstring::npos,
+                "Profile 7 with an HDR10+ base layer");
         // An HDR10+ base layer is named as such, also for the fallback.
         source = {true, true, 8, Layer::Unknown, 1};
         Require(Status(source, true, false, true, true).find(L"Profile 8.1 / HDR10+") != std::wstring::npos,

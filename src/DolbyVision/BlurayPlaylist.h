@@ -97,6 +97,11 @@ class TitleEnhancementReader
         }
     }
 
+    bool Hdr10Plus() const
+    {
+        return reader && reader->Hdr10Plus();
+    }
+
     AVFrame* ForTime(LONGLONG target)
     {
         if (clips.empty())

@@ -18,6 +18,7 @@ struct DolbyVisionSource
     // with the RPU of the nearest original picture, no enhancement layer.
     bool baseOnly = false;
     bool layerFailed = false; // baseOnly because the enhancement layer could not be used
+    bool hdr10Plus = false;   // Profile 7: the base layer carries HDR10+
 };
 
 // hdr10Plus: the base layer carries HDR10+ metadata.
@@ -42,7 +43,7 @@ inline void AppendDolbyVisionStatus(std::wostream& text,
         text << L" (profile unknown)";
     if (source.layer != DolbyVisionSource::Layer::Unknown)
         text << (source.layer == DolbyVisionSource::Layer::FEL ? L" (FEL)" : L" (MEL)");
-    const wchar_t* base = hdr10Plus ? L"HDR10+" : L"HDR10";
+    const wchar_t* base = hdr10Plus || source.hdr10Plus ? L"HDR10+" : L"HDR10";
     if (source.hdr10Base)
         text << L" / " << base;
     text << L"\nDolby Vision: ";

@@ -866,6 +866,8 @@ HRESULT DvProcessor::Prepare(IFilterGraph* graph,
             s.source.layer = DolbyVisionSource::Layer::FEL;
         else if (s.source.layer != DolbyVisionSource::Layer::FEL)
             s.source.layer = DolbyVisionSource::Layer::MEL;
+        if (!s.source.hdr10Plus)
+            s.source.hdr10Plus = reader->Hdr10Plus() || HasHdr10PlusSideData(input);
         check(!residual || (el->width > 0 && el->height > 0), "decoded enhancement dimensions");
         info.width[1] = residual ? el->width : 0;
         info.height[1] = residual ? el->height : 0;
