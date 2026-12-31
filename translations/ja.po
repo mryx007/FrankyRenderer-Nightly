@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: FrankyRenderer\n"
-"PO-Revision-Date: 2026-12-07 22:51+0000\n"
+"PO-Revision-Date: 2027-01-01 13:52+0000\n"
 "Last-Translator: Lark8037 <lark8037@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/frankyrenderer/"
 "settings-menu/ja/>\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #. Category
 #. Category heading
@@ -184,8 +184,8 @@ msgid ""
 "Waveform, histogram, RGB parade, false color and gray ramp, before or after "
 "color mapping, without subtitles."
 msgstr ""
-"波形モニター、ヒストグラム、RGBパレード、フォールスカラー、グレーランプをカ"
-"ラーマッピングの前後で表示します（字幕は除外されます）。"
+"波形モニター、ヒストグラム、RGBパレード、フォールスカラー、グレーランプを"
+"カラーマッピングの前または後に表示します（字幕は除外されます）。"
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
@@ -196,7 +196,7 @@ msgstr "統計を上の黒帯から表示"
 msgid ""
 "Ctrl+J may start in the black bar above the picture, at the top of the "
 "window."
-msgstr "Ctrl+J を映像の上の黒帯から、ウィンドウの上端から表示できます。"
+msgstr "Ctrl+Jを映像の上の黒帯内（ウィンドウの上端）から表示できます。"
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
@@ -205,7 +205,7 @@ msgstr "統計を下の黒帯まで表示"
 
 #. Setting description (General > Image Analysis > Statistics Over Bottom Bar)
 msgid "Ctrl+J may reach down over the black bar below the picture."
-msgstr "Ctrl+J を映像の下の黒帯まで広げて表示できます。"
+msgstr "Ctrl+Jを映像の下の黒帯まで広げて表示できます。"
 
 #. Section heading (General)
 #. Setting name (Shortcuts > )
@@ -242,13 +242,13 @@ msgid ""
 "Comma-separated, e.g. 2160p23, or just 23 to keep the resolution. 23, 29 and "
 "59 mean 23.976, 29.97 and 59.94 Hz. Most films need 23, not 24."
 msgstr ""
-"カンマ区切りで入力します（例: 2160p23）。解像度を維持する場合は23のように数値"
+"カンマ区切りで入力します（例：2160p23）。解像度を維持する場合は23のように数値"
 "のみを指定します。23、29、59はそれぞれ23.976、29.97、59.94 Hzを意味します。ほ"
 "とんどの映画では24ではなく23が必要です。"
 
 #. Input hint (General > Display Mode > Allowed Modes)
 msgid "e.g. 2160p23, 2160p24, 2160p60"
-msgstr "例: 2160p23, 2160p24, 2160p60"
+msgstr "例：2160p23, 2160p24, 2160p60"
 
 #. Input error (General > Display Mode > Allowed Modes)
 msgid ""
@@ -809,7 +809,7 @@ msgstr "ボトムフィールドファースト"
 #. Setting name (Processing > Deinterlacing)
 #. Setting name (Shortcuts > )
 msgid "Film Detection (IVTC)"
-msgstr "フィルム検出 (IVTC)"
+msgstr "フィルム検出（IVTC）"
 
 #. Setting description (Processing > Deinterlacing > Film Detection (IVTC))
 msgid "Shows films stored in interlaced video without deinterlacing."
@@ -843,52 +843,52 @@ msgstr "ランダムディザリング"
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Simple"
-msgstr "誤差拡散: Simple"
+msgstr "誤差拡散：Simple"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: False Floyd-Steinberg"
-msgstr "誤差拡散: False Floyd-Steinberg"
+msgstr "誤差拡散：False Floyd-Steinberg"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Sierra Lite"
-msgstr "誤差拡散: Sierra Lite"
+msgstr "誤差拡散：Sierra Lite"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Floyd-Steinberg"
-msgstr "誤差拡散: Floyd-Steinberg"
+msgstr "誤差拡散：Floyd-Steinberg"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Atkinson"
-msgstr "誤差拡散: Atkinson"
+msgstr "誤差拡散：Atkinson"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Jarvis-Judice-Ninke"
-msgstr "誤差拡散: Jarvis-Judice-Ninke"
+msgstr "誤差拡散：Jarvis-Judice-Ninke"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Stucki"
-msgstr "誤差拡散: Stucki"
+msgstr "誤差拡散：Stucki"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Burkes"
-msgstr "誤差拡散: Burkes"
+msgstr "誤差拡散：Burkes"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Sierra 2"
-msgstr "誤差拡散: Sierra 2"
+msgstr "誤差拡散：Sierra 2"
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
 msgid "Error Diffusion: Sierra 3"
-msgstr "誤差拡散: Sierra 3"
+msgstr "誤差拡散：Sierra 3"
 
 #. Setting name (Processing > Dithering)
 #. Setting name (Shortcuts > )
@@ -960,8 +960,7 @@ msgstr "黒帯の変化に追従"
 
 #. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
 msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
-msgstr ""
-"再生中に黒帯が再び現れたら、もう一度切り抜きます（IMAX 映画、カットシーン）。"
+msgstr "再生中に黒帯が再び現れたら、もう一度切り抜きます（IMAX映画、カットシーン）。"
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -1230,7 +1229,7 @@ msgid ""
 "Off: gamma light. Fewer halos at hard edges, but fine bright details get "
 "darker."
 msgstr ""
-"オフ: ガンマ空間で縮小します。強いエッジのハローは減りますが、細かく明るい部"
+"オフ：ガンマ空間で縮小します。強いエッジのハローは減りますが、細かく明るい部"
 "分は暗くなります。"
 
 #. Setting name (Scaling > Filters)
@@ -1317,7 +1316,7 @@ msgstr "既定（oversample）"
 #. Choice description (Scaling > Filters > Frame Mixer)
 #. Choice description (Scaling > Custom: Frame Mixer > Starting Filter)
 msgid "Oversampling, only mix edge frames while preserving FPS"
-msgstr "オーバーサンプリング（fpsを維持しながら境界フレームのみを合成）"
+msgstr "オーバーサンプリング（FPSを維持しながら境界フレームのみを合成）"
 
 #. Choice description (Scaling > Filters > Frame Mixer)
 msgid "Disable frame mixing, show nearest frame to target PTS"
@@ -1442,7 +1441,7 @@ msgstr "カスタムフィルターを編集する対象のスケーラーを選
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
 msgid "Custom: Image Upscaler"
-msgstr "カスタム: 画像アップスケーラー"
+msgstr "カスタム：画像アップスケーラー"
 
 #. Setting name (Scaling > Custom: Image Upscaler)
 #. Setting name (Scaling > Custom: Image Downscaler)
@@ -1662,22 +1661,22 @@ msgstr "ベースフィルターを継承"
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
 msgid "Custom: Image Downscaler"
-msgstr "カスタム: 画像ダウンスケーラー"
+msgstr "カスタム：画像ダウンスケーラー"
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
 msgid "Custom: Plane Upscaler (Chroma / Alpha)"
-msgstr "カスタム: プレーンアップスケーラー（色差 / アルファ）"
+msgstr "カスタム：プレーンアップスケーラー（色差 / アルファ）"
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
 msgid "Custom: Plane Downscaler (Chroma / Alpha)"
-msgstr "カスタム: プレーンダウンスケーラー（色差 / アルファ）"
+msgstr "カスタム：プレーンダウンスケーラー（色差 / アルファ）"
 
 #. Section heading (Scaling)
 #. Setting name (Shortcuts > )
 msgid "Custom: Frame Mixer"
-msgstr "カスタム: フレームミキサー"
+msgstr "カスタム：フレームミキサー"
 
 #. Category
 #. Category heading
@@ -1865,7 +1864,7 @@ msgid ""
 "The display's measured contrast, e.g. 1000 for 1000:1. Used when HDR is tone "
 "mapped to SDR. 0 means infinite (OLED)."
 msgstr ""
-"ディスプレイの実測コントラスト比です（例: 1000:1の場合は1000）。HDRをSDRへ"
+"ディスプレイの実測コントラスト比です（例：1000:1の場合は1000）。HDRをSDRへ"
 "トーンマップする際に使用されます。0は無限大（OLED）を意味します。"
 
 #. Setting name (Color > Display)
@@ -1999,9 +1998,9 @@ msgid ""
 "Conversion replaces color conversion, tone mapping and ICC. Must match the "
 "LUT."
 msgstr ""
-"「既定」はSDRキャリブレーションLUTとして扱います。「正規化」はリニア光RGBを使"
-"用し、「変換」は色変換・トーンマッピング・ICCを置き換えます。使用するLUTと一"
-"致させる必要があります。"
+"「既定」はSDRキャリブレーションLUTとして扱います。「正規化」はリニアライトRGB"
+"を使用し、「変換」は色変換・トーンマッピング・ICCを置き換えます。使用するLUT"
+"と一致させる必要があります。"
 
 #. Choice (Color > 3D LUT > LUT Type)
 #. Setting name (Shortcuts > )
@@ -2046,8 +2045,8 @@ msgid ""
 "For Windows HDR output: applied to the final PQ BT.2020 signal. The 3D LUT "
 "above applies to SDR output."
 msgstr ""
-"Windows HDR 出力用：最終的な PQ BT.2020 信号に適用されます。上の 3D LUT は "
-"SDR 出力に適用されます。"
+"Windows HDR出力用：最終的なPQ BT.2020信号に適用されます。上の3D LUTはSDR出力"
+"に適用されます。"
 
 #. Category
 #. Category heading
@@ -2090,9 +2089,9 @@ msgid ""
 "Passthrough uses Windows HDR when it is on. Otherwise NVIDIA GPUs switch the "
 "display directly; colours are right only in fullscreen."
 msgstr ""
-"「HDRをディスプレイへパススルー」は、Windows HDR がオンのときはそれを使いま"
-"す。オフのときは NVIDIA GPU がディスプレイを直接切り替え、色が正しいのは全画"
-"面表示のときだけです。"
+"「HDRをディスプレイへパススルー」は、Windows HDRがオンのときはそれを使用しま"
+"す。オフのときはNVIDIA GPUがディスプレイを直接切り替え、全画面表示時のみ正し"
+"い色で表示されます。"
 
 #. Choice (HDR > HDR Output > HDR Mode)
 #. Setting name (Shortcuts > )
@@ -2623,7 +2622,7 @@ msgstr "マッピングLUT品質"
 #. Setting name (HDR > Mapping LUT Quality)
 #. Setting name (Shortcuts > )
 msgid "Gamut LUT Intensity Size"
-msgstr "色域LUT 強度サイズ"
+msgstr "色域LUTの強度サイズ"
 
 #. Setting description (HDR > Mapping LUT Quality > Gamut LUT Intensity Size)
 msgid ""
@@ -2635,7 +2634,7 @@ msgstr ""
 #. Setting name (HDR > Mapping LUT Quality)
 #. Setting name (Shortcuts > )
 msgid "Gamut LUT Chroma Size"
-msgstr "色域LUT 彩度サイズ"
+msgstr "色域LUTの彩度サイズ"
 
 #. Setting description (HDR > Mapping LUT Quality > Gamut LUT Chroma Size)
 msgid "Internal gamut LUT resolution along chroma. 0 selects the library size."
@@ -2646,7 +2645,7 @@ msgstr ""
 #. Setting name (HDR > Mapping LUT Quality)
 #. Setting name (Shortcuts > )
 msgid "Gamut LUT Hue Size"
-msgstr "色域LUT 色相サイズ"
+msgstr "色域LUTの色相サイズ"
 
 #. Setting description (HDR > Mapping LUT Quality > Gamut LUT Hue Size)
 msgid "Internal gamut LUT resolution along hue. 0 selects the library size."
@@ -3014,7 +3013,7 @@ msgstr "すべてのシェーダーを無効にする"
 #. Setting description (Shaders > Chain Controls > Disable All Shaders)
 msgid ""
 "Turn off the shader chain while retaining its parameter values and order."
-msgstr "パラメーター値と順番を保持したまま、シェーダーチェーンをオフにします。"
+msgstr "パラメーター値と順序を保持したまま、シェーダーチェーンをオフにします。"
 
 #. Button (Shaders > Chain Controls > Disable All Shaders)
 #. Menu text; keep %d and %s placeholders
@@ -4062,7 +4061,7 @@ msgstr "追加"
 
 #. Setting name (Profiles > Blu-ray ISOs)
 msgid "Add Playing Blu-ray ISO"
-msgstr "再生中の Blu-ray ISO を追加"
+msgstr "再生中のBlu-ray ISOを追加"
 
 #. Setting description (Profiles > Blu-ray ISOs > Add Playing Blu-ray ISO)
 msgid "It always uses this profile, whatever its folder or video format."
@@ -4095,8 +4094,8 @@ msgstr "「オフ」にすると、下で有効にしたディスプレイにの
 #. Section description (Profiles > Video)
 msgid "Applies only to videos that match. Without folders: to any such video."
 msgstr ""
-"条件に一致する動画にのみ適用されます。フォルダーがない場合は、一致するすべて"
-"の動画に適用されます。"
+"条件に一致する動画にのみ適用されます。フォルダーを指定していない場合は、一致"
+"するすべての動画に適用されます。"
 
 #. Setting name (Profiles > Video)
 msgid "Lowest Resolution"
@@ -4207,7 +4206,7 @@ msgstr "次のプロファイル"
 
 #. Setting description (Shortcuts >  > Next Profile)
 msgid "Switches this file to the next profile."
-msgstr "このファイルのプロファイルを次に切り替えます。"
+msgstr "このファイルを次のプロファイルに切り替えます。"
 
 #. Setting name (Shortcuts > )
 msgid "Reset Picture Controls"
@@ -4431,7 +4430,7 @@ msgstr "23 Hzまたは24 Hzモードがないため、映画の再生時に切�
 
 #. Menu text; keep %d and %s placeholders
 msgid "Other resolutions: %s."
-msgstr "その他の解像度: %s。"
+msgstr "その他の解像度：%s。"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Delete profile?"
@@ -4469,15 +4468,15 @@ msgstr "このフォルダーはすでにプロファイル「%s」に属して�
 
 #. Menu text; keep %d and %s placeholders
 msgid "This Blu-ray ISO already belongs to the profile \"%s\"."
-msgstr "この Blu-ray ISO はすでにプロファイル「%s」に属しています。"
+msgstr "このBlu-ray ISOはすでにプロファイル「%s」に属しています。"
 
 #. Menu text; keep %d and %s placeholders
 msgid "No Blu-ray ISO is playing."
-msgstr "Blu-ray ISO は再生されていません。"
+msgstr "Blu-ray ISOは再生されていません。"
 
 #. Menu text; keep %d and %s placeholders
 msgid "This file already belongs to the profile \"%s\"."
-msgstr "このファイルはすでにプロファイル「%s」に含まれています。"
+msgstr "このファイルはすでにプロファイル「%s」に属しています。"
 
 #. Menu text; keep %d and %s placeholders
 msgid "No file is playing."
@@ -4537,7 +4536,7 @@ msgstr "保存済み"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Save (%d)"
-msgstr "保存 (%d)"
+msgstr "保存（%d）"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Search settings"
@@ -4553,7 +4552,7 @@ msgstr "検索結果"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Matching settings for: \"%s\""
-msgstr "「%s」に一致する設定:"
+msgstr "「%s」に一致する設定："
 
 #. Menu text; keep %d and %s placeholders
 msgid "No settings matching this term found."
@@ -4577,7 +4576,7 @@ msgstr "先に3D LUTファイルを選択してください。"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Select an HDR 3D LUT file first."
-msgstr "先に HDR 3D LUT ファイルを選択してください。"
+msgstr "先にHDR 3D LUTファイルを選択してください。"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Value or combination is outside the supported range."
@@ -4644,11 +4643,11 @@ msgstr "このPCに最適な設定を選択します。"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measured: %s (%.1f of %.1f ms)"
-msgstr "計測結果: %s (%.1f / %.1f ms)"
+msgstr "計測結果：%s（%.1f / %.1f ms）"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Measured: same as %s (%.1f of %.1f ms)"
-msgstr "計測結果: %sと同じ (%.1f / %.1f ms)"
+msgstr "計測結果：%sと同じ（%.1f / %.1f ms）"
 
 #. Menu text; keep %d and %s placeholders
 msgid "Could not measure this display."
