@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/clsid2/FFmpeg",
-  "commit": "f67e27d31cc4da05d463d57300bc8f4358e4ef6b",
+  "commit": "b53151c85713b86d01287af3a12fbe33425c8d3f",
   "use": "Enhancement-layer decoding and local file reading only; no replacement DirectShow decoder",
   "license": "LGPL-2.1-or-later",
   "libraries": [
