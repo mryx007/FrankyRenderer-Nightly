@@ -3236,6 +3236,18 @@ struct PlaceboBackend::State
             params.color_map_params = &dynamicMap;
             params.peak_detect_params = nullptr;
         }
+        // A delayed measurement shows a picture with the brightness of the one
+        // before. Wait for the own one where that would stay on screen (paused,
+        // repaints) or does not exist yet (start, seek).
+        pl_peak_detect_params ownPeak;
+        pl_hdr_metadata measured = {};
+        if (params.peak_detect_params && params.peak_detect_params->allow_delayed &&
+            (stillPicture || !pl_renderer_get_hdr_metadata(renderer, &measured)))
+        {
+            ownPeak = *params.peak_detect_params;
+            ownPeak.allow_delayed = false;
+            params.peak_detect_params = &ownPeak;
+        }
         actualTone = dynamicMap.tone_mapping_function ? dynamicMap.tone_mapping_function->name : "n/a";
         actualTarget = target.color.hdr.max_luma;
         pl_overlay overlays[4] = {};

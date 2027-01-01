@@ -46,6 +46,10 @@ Our renderer-side screenshot correction is retained.
   It also keeps new pixels within the lines above and below, follows slanted edges
   up to 6 pixels and even sideways movement (news tickers) up to 8 pixels per field.
   Smooth parts finish at once, which pays for these searches.
+- `0007-d3d11-buffer-poll.patch` lets Direct3D 11 tell whether a buffer is still in
+  use and starts the read back of a measurement right after its pass. Upstream has
+  no `buf_poll` there, so Allow Delayed Peak Detection waited for the GPU anyway.
+  Keep it until upstream implements `buf_poll` for Direct3D 11.
 - The matching API-387 headers, DLL and MSVC import definition are used together.
   Packaged `libplacebo-387.dll` retains the user-facing name `VideoProcessing.dll`.
 - Frame-mixing timestamps use the upstream double-precision representation.
