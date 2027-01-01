@@ -184,8 +184,8 @@ msgid ""
 "Waveform, histogram, RGB parade, false color and gray ramp, before or after "
 "color mapping, without subtitles."
 msgstr ""
-"波形モニター、ヒストグラム、RGBパレード、フォールスカラー、グレーランプを"
-"カラーマッピングの前または後に表示します（字幕は除外されます）。"
+"波形モニター、ヒストグラム、RGBパレード、フォールスカラー、グレーランプをカ"
+"ラーマッピングの前または後に表示します（字幕は除外されます）。"
 
 #. Setting name (General > Image Analysis)
 #. Setting name (Shortcuts > )
@@ -566,8 +566,8 @@ msgid "Background across the entire settings window."
 msgstr "設定ウィンドウ全体の背景色を設定します。"
 
 #. Button (General > Menu Appearance > Window Background)
+#. Button (General > Menu Appearance > Background Bottom)
 #. Button (General > Menu Appearance > Menu Text)
-#. Button (General > Menu Appearance > Menu Highlights)
 msgid "Choose Color…"
 msgstr "色の選択…"
 
@@ -960,7 +960,8 @@ msgstr "黒帯の変化に追従"
 
 #. Setting description (Processing > Detection & Zoom > Follow Changing Black Bars)
 msgid "Crop again when bars return during the video (IMAX films, cutscenes)."
-msgstr "再生中に黒帯が再び現れたら、もう一度切り抜きます（IMAX映画、カットシーン）。"
+msgstr ""
+"再生中に黒帯が再び現れたら、もう一度切り抜きます（IMAX映画、カットシーン）。"
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )

@@ -568,8 +568,8 @@ msgid "Background across the entire settings window."
 msgstr "설정 창 전체의 배경색입니다."
 
 #. Button (General > Menu Appearance > Window Background)
+#. Button (General > Menu Appearance > Background Bottom)
 #. Button (General > Menu Appearance > Menu Text)
-#. Button (General > Menu Appearance > Menu Highlights)
 msgid "Choose Color…"
 msgstr "색 선택…"
 

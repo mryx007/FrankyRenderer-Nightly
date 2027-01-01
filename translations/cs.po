@@ -572,8 +572,8 @@ msgid "Background across the entire settings window."
 msgstr "Pozadí celého okna nastavení."
 
 #. Button (General > Menu Appearance > Window Background)
+#. Button (General > Menu Appearance > Background Bottom)
 #. Button (General > Menu Appearance > Menu Text)
-#. Button (General > Menu Appearance > Menu Highlights)
 msgid "Choose Color…"
 msgstr "Vybrat barvu…"
 
@@ -3792,7 +3792,8 @@ msgstr "BM"
 #. Setting description (Shaders > Clarity > BM (BM))
 msgid ""
 "Adjust BM for this shader. The default preserves the shader author's setting."
-msgstr "Nastaví parametr BM. Výchozí hodnota odpovídá nastavení autora shaderu."
+msgstr ""
+"Nastaví parametr BM. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
@@ -3802,7 +3803,8 @@ msgstr "CD"
 #. Setting description (Shaders > Clarity > CD (CD))
 msgid ""
 "Adjust CD for this shader. The default preserves the shader author's setting."
-msgstr "Nastaví parametr CD. Výchozí hodnota odpovídá nastavení autora shaderu."
+msgstr ""
+"Nastaví parametr CD. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Setting name (Shaders > Clarity)
 #. Setting name (Shortcuts > )
@@ -3812,7 +3814,8 @@ msgstr "CL"
 #. Setting description (Shaders > Clarity > CL (CL))
 msgid ""
 "Adjust CL for this shader. The default preserves the shader author's setting."
-msgstr "Nastaví parametr CL. Výchozí hodnota odpovídá nastavení autora shaderu."
+msgstr ""
+"Nastaví parametr CL. Výchozí hodnota odpovídá nastavení autora shaderu."
 
 #. Section description (Shaders > FSRCNNX 2x)
 msgid "Neural 2x upscaling. Activates only when enlargement is sufficient."
