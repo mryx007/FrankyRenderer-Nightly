@@ -580,8 +580,8 @@ msgid "Background across the entire settings window."
 msgstr "Фон всего окна настроек."
 
 #. Button (General > Menu Appearance > Window Background)
+#. Button (General > Menu Appearance > Background Bottom)
 #. Button (General > Menu Appearance > Menu Text)
-#. Button (General > Menu Appearance > Menu Highlights)
 msgid "Choose Color…"
 msgstr "Выбрать цвет…"
 

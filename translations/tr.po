@@ -582,8 +582,8 @@ msgid "Background across the entire settings window."
 msgstr "Tüm ayarlar penceresinin arka plan rengi."
 
 #. Button (General > Menu Appearance > Window Background)
+#. Button (General > Menu Appearance > Background Bottom)
 #. Button (General > Menu Appearance > Menu Text)
-#. Button (General > Menu Appearance > Menu Highlights)
 msgid "Choose Color…"
 msgstr "Renk Seçin…"
 
