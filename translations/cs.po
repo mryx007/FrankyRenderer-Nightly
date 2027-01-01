@@ -578,6 +578,22 @@ msgid "Choose Color…"
 msgstr "Vybrat barvu…"
 
 #. Setting name (General > Menu Appearance)
+msgid "Background Gradient"
+msgstr "Přechod pozadí"
+
+#. Setting description (General > Menu Appearance > Background Gradient)
+msgid "The window background changes its color from top to bottom."
+msgstr "Barva pozadí okna se shora dolů plynule mění."
+
+#. Setting name (General > Menu Appearance)
+msgid "Background Bottom"
+msgstr "Pozadí dole"
+
+#. Setting description (General > Menu Appearance > Background Bottom)
+msgid "Color at the bottom of the gradient."
+msgstr "Barva na spodním konci přechodu."
+
+#. Setting name (General > Menu Appearance)
 msgid "Menu Text"
 msgstr "Text nabídky"
 

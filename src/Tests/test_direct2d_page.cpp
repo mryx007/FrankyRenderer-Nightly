@@ -10,6 +10,23 @@
 // A build label as Tools/build_label.py writes it for a test build.
 #define FRANKY_BUILD_LABEL L"Test 20261114-1200 abc1234+"
 #include "UI/Direct2DFrame.h"
+
+// The color the frame shows at a row of one of its windows: the gradient spans
+// the whole frame; without it everything has the theme's background.
+static COLORREF FrameColor(HWND window, int row)
+{
+    const auto palette = CurrentMenuPalette();
+    if (!g_menuGradient)
+        return MenuColorRef(palette.app);
+    const HWND host = GetAncestor(window, GA_ROOT);
+    RECT client;
+    GetClientRect(host, &client);
+    POINT point = {0, row};
+    MapWindowPoints(window, host, &point, 1);
+    const float at = std::clamp((float(point.y) + .5f) / float(client.bottom), 0.f, 1.f);
+    return MenuColorRef(MixColor(MenuGradientTop(palette), MenuGradientBottom(palette), at));
+}
+
 using Microsoft::WRL::ComPtr;
 
 static void Check(HRESULT hr, const char* label)
@@ -249,22 +266,28 @@ int wmain(int argc, wchar_t** argv)
             SendMessageW(host, WM_DRAWITEM, 0, reinterpret_cast<LPARAM>(&draw));
             // The frame follows the menu theme (default Indigo in the test root).
             const auto palette = CurrentMenuPalette();
-            const auto frame = MenuColorRef(palette.app);
-            if (GetPixel(dc, 1, 1) != frame)
-                return 20;
-            SendMessageW(close, WM_MOUSEMOVE, 0, MAKELPARAM(10, 10));
-            SendMessageW(host, WM_DRAWITEM, 0, reinterpret_cast<LPARAM>(&draw));
-            if (GetPixel(dc, 1, 1) != MenuColorRef(MixColor(palette.app, palette.textMain, .1f)))
-                return 21;
-            draw.itemState = ODS_SELECTED;
-            SendMessageW(host, WM_DRAWITEM, 0, reinterpret_cast<LPARAM>(&draw));
-            if (GetPixel(dc, 1, 1) != MenuColorRef(MixColor(palette.app, palette.textMain, .2f)))
-                return 22;
-            draw.itemState = 0;
-            SendMessageW(close, WM_MOUSELEAVE, 0, 0);
-            SendMessageW(host, WM_DRAWITEM, 0, reinterpret_cast<LPARAM>(&draw));
-            if (GetPixel(dc, 1, 1) != frame)
-                return 23;
+            for (const bool gradient : {false, true})
+            {
+                g_menuGradient = gradient;
+                const auto frame = FrameColor(close, 1);
+                const auto base = gradient ? MenuGradientTop(palette) : palette.app;
+                const auto paint = [&](UINT state)
+                {
+                    draw.itemState = state;
+                    SendMessageW(host, WM_DRAWITEM, 0, reinterpret_cast<LPARAM>(&draw));
+                    return GetPixel(dc, 1, 1);
+                };
+                if (paint(0) != frame)
+                    return 20;
+                SendMessageW(close, WM_MOUSEMOVE, 0, MAKELPARAM(10, 10));
+                if (paint(0) != MenuColorRef(MixColor(base, palette.textMain, .1f)))
+                    return 21;
+                if (paint(ODS_SELECTED) != MenuColorRef(MixColor(base, palette.textMain, .2f)))
+                    return 22;
+                SendMessageW(close, WM_MOUSELEAVE, 0, 0);
+                if (paint(0) != frame)
+                    return 23;
+            }
             SelectObject(dc, old);
             DeleteObject(image);
             DeleteDC(dc);
@@ -442,23 +465,29 @@ int wmain(int argc, wchar_t** argv)
             HWND title = FindWindowExW(host, nullptr, L"STATIC", L"FrankyRenderer");
             if (!title)
                 return 41;
-            for (HWND container :
-                 {child, wrapper, GetDlgItem(host, 0x7f10), GetDlgItem(host, IDOK), GetDlgItem(host, IDCANCEL), title})
-            {
-                SetPixel(dc, 0, 0, RGB(255, 255, 255));
-                if (!SendMessageW(container, WM_ERASEBKGND, reinterpret_cast<WPARAM>(dc), 0) ||
-                    GetPixel(dc, 0, 0) != MenuColorRef(CurrentMenuPalette().app))
+            for (const bool gradient : {false, true})
+                for (HWND container : {child,
+                                       wrapper,
+                                       GetDlgItem(host, 0x7f10),
+                                       GetDlgItem(host, IDOK),
+                                       GetDlgItem(host, IDCANCEL),
+                                       title})
                 {
-                    printf("FAIL erase background for %s control %d: %08lX\n",
-                           container == title     ? "title"
-                           : container == child   ? "page"
-                           : container == wrapper ? "wrapper"
-                                                  : "button",
-                           GetDlgCtrlID(container),
-                           GetPixel(dc, 0, 0));
-                    return 37;
+                    g_menuGradient = gradient;
+                    SetPixel(dc, 0, 0, RGB(255, 255, 255));
+                    if (!SendMessageW(container, WM_ERASEBKGND, reinterpret_cast<WPARAM>(dc), 0) ||
+                        GetPixel(dc, 0, 0) != FrameColor(container, 0))
+                    {
+                        printf("FAIL erase background for %s control %d: %08lX\n",
+                               container == title     ? "title"
+                               : container == child   ? "page"
+                               : container == wrapper ? "wrapper"
+                                                      : "button",
+                               GetDlgCtrlID(container),
+                               GetPixel(dc, 0, 0));
+                        return 37;
+                    }
                 }
-            }
             SelectObject(dc, previous);
             DeleteObject(bitmap);
             DeleteDC(dc);

@@ -536,6 +536,22 @@ msgid "Choose Color…"
 msgstr "选择颜色…"
 
 #. Setting name (General > Menu Appearance)
+msgid "Background Gradient"
+msgstr "背景渐变"
+
+#. Setting description (General > Menu Appearance > Background Gradient)
+msgid "The window background changes its color from top to bottom."
+msgstr "窗口背景颜色从上到下逐渐变化。"
+
+#. Setting name (General > Menu Appearance)
+msgid "Background Bottom"
+msgstr "背景底部"
+
+#. Setting description (General > Menu Appearance > Background Bottom)
+msgid "Color at the bottom of the gradient."
+msgstr "渐变底部的颜色。"
+
+#. Setting name (General > Menu Appearance)
 msgid "Menu Text"
 msgstr "菜单文字"
 

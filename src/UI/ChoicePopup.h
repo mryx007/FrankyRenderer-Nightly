@@ -30,6 +30,8 @@ class ChoicePopup
     // Returns the entry that is now in effect.
     std::function<int(int)> keys;
     HFONT font = nullptr;
+    // The window whose background the list continues.
+    HWND view = nullptr;
 
     void Scroll(int amount)
     {
@@ -87,13 +89,24 @@ class ChoicePopup
             DeleteObject(brush);
         };
         const auto palette = CurrentMenuPalette();
-        const UINT32 background = MenuFieldFill(palette);
+        // The list continues the gradient of the window it opened from.
+        RECT own = {};
+        GetWindowRect(window, &own);
+        const RECT area = MenuGradientArea(view ? view : window);
+        const auto fieldAt = [&](int y)
+        { return MenuFieldAt(palette, MenuGradientAt(area, float(own.top + y) + .5f)); };
+        const UINT32 background = fieldAt(bounds.bottom / 2);
         const UINT32 accent = palette.accent;
         const UINT32 highlight = MixColor(background, accent, .14f);
         const UINT32 ink = ReadableMenuColor(palette.textMain, background, highlight, 4.5f);
+        const auto fillLines = [&](RECT rect, float accented)
+        {
+            for (int y = rect.top; y < rect.bottom; ++y)
+                fill({rect.left, y, rect.right, y + 1}, MenuColorRef(MixColor(fieldAt(y), accent, accented)));
+        };
         fill(bounds, MenuColorRef(palette.border));
         InflateRect(&bounds, -1, -1);
-        fill(bounds, MenuColorRef(background));
+        fillLines(bounds, 0.f);
         auto old = SelectObject(dc, font);
         SetBkMode(dc, TRANSPARENT);
         SetTextColor(dc, MenuColorRef(ink));
@@ -104,7 +117,7 @@ class ChoicePopup
             RECT rect = {
                 1, 1 + row * rowHeight, width - (int(labels.size()) > rows ? 13 : 1), 1 + (row + 1) * rowHeight};
             if (index == active)
-                fill(rect, MenuColorRef(highlight));
+                fillLines(rect, .14f);
             RECT text = rect;
             text.left += checkWidth;
             DrawTextW(dc, labels[index].c_str(), -1, &text, DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
@@ -266,6 +279,7 @@ class ChoicePopup
         if (labels.empty())
             return -1;
         box = anchor;
+        view = owner;
         HMODULE module = nullptr;
         GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
                            reinterpret_cast<LPCWSTR>(&Proc),

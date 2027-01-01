@@ -479,9 +479,25 @@ msgid "Background across the entire settings window."
 msgstr ""
 
 #. Button (General > Menu Appearance > Window Background)
+#. Button (General > Menu Appearance > Background Bottom)
 #. Button (General > Menu Appearance > Menu Text)
-#. Button (General > Menu Appearance > Menu Highlights)
 msgid "Choose Color…"
+msgstr ""
+
+#. Setting name (General > Menu Appearance)
+msgid "Background Gradient"
+msgstr ""
+
+#. Setting description (General > Menu Appearance > Background Gradient)
+msgid "The window background changes its color from top to bottom."
+msgstr ""
+
+#. Setting name (General > Menu Appearance)
+msgid "Background Bottom"
+msgstr ""
+
+#. Setting description (General > Menu Appearance > Background Bottom)
+msgid "Color at the bottom of the gradient."
 msgstr ""
 
 #. Setting name (General > Menu Appearance)

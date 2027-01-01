@@ -572,6 +572,22 @@ msgid "Choose Color…"
 msgstr "色の選択…"
 
 #. Setting name (General > Menu Appearance)
+msgid "Background Gradient"
+msgstr "背景のグラデーション"
+
+#. Setting description (General > Menu Appearance > Background Gradient)
+msgid "The window background changes its color from top to bottom."
+msgstr "ウィンドウの背景色が上から下へ変化します。"
+
+#. Setting name (General > Menu Appearance)
+msgid "Background Bottom"
+msgstr "背景の下側"
+
+#. Setting description (General > Menu Appearance > Background Bottom)
+msgid "Color at the bottom of the gradient."
+msgstr "グラデーションの下端の色です。"
+
+#. Setting name (General > Menu Appearance)
 msgid "Menu Text"
 msgstr "メニューテキスト"
 

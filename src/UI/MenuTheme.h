@@ -9,6 +9,7 @@
 #include <cmath>
 #include <string>
 #include "Settings/DisplayProfiles.h"
+#include "UI/OpenMenu.h"
 
 #pragma comment(lib, "dwmapi.lib") // title bar colours and the Windows accent
 
@@ -36,12 +37,13 @@ enum class MenuColor
 {
     Background,
     Text,
-    Accent
+    Accent,
+    GradientEnd // lower end of the background gradient
 };
 inline constexpr UINT32 UseThemeColor = 0xFFFFFFFFu;
-inline constexpr const wchar_t* CustomMenuColorKeys[] = {L"BackgroundRGB", L"TextRGB", L"AccentRGB"};
+inline constexpr const wchar_t* CustomMenuColorKeys[] = {L"BackgroundRGB", L"TextRGB", L"AccentRGB", L"GradientEndRGB"};
 inline std::array<UINT32, std::size(CustomMenuColorKeys)> g_customMenuColors = {
-    UseThemeColor, UseThemeColor, UseThemeColor};
+    UseThemeColor, UseThemeColor, UseThemeColor, UseThemeColor};
 
 inline UINT32 CustomMenuColor(MenuColor role)
 {
@@ -64,6 +66,18 @@ inline bool SetCustomMenuColor(MenuColor role, UINT32 color)
     g_customMenuColors[index] = color;
     ++g_menuPaletteVersion;
     return true;
+}
+
+// "Background Gradient": the window background runs from one color to another.
+inline bool g_menuGradient = true;
+
+inline void SetMenuGradient(bool gradient)
+{
+    const DWORD value = gradient ? 1 : 0;
+    if (SettingsStore::Put(MenuAppearanceKey(), L"Gradient", REG_DWORD, &value, sizeof(value)) != ERROR_SUCCESS)
+        return;
+    g_menuGradient = gradient;
+    ++g_menuPaletteVersion;
 }
 
 inline bool g_menuShowSidebar = true;
@@ -105,6 +119,10 @@ inline void LoadMenuAppearance()
     g_menuShowSidebar =
         SettingsStore::Get(MenuAppearanceKey(), L"ShowSidebar", REG_DWORD, &value, &size) != ERROR_SUCCESS ||
         value != 0;
+    value = 1;
+    size = sizeof(value);
+    g_menuGradient =
+        SettingsStore::Get(MenuAppearanceKey(), L"Gradient", REG_DWORD, &value, &size) != ERROR_SUCCESS || value != 0;
     LoadMenuRememberPage();
 }
 
@@ -188,9 +206,87 @@ inline UINT32 MixColor(UINT32 a, UINT32 b, float t)
     return out;
 }
 
+// The quiet gradient of each theme, in the order of MenuThemeNames. Midnight
+// ends in real black.
+struct MenuGradientColors
+{
+    UINT32 top, bottom;
+};
+
+inline constexpr MenuGradientColors MenuGradients[] = {{0x1B1B36, 0x0C1222},
+                                                       {0x1C1D21, 0x0D0E10},
+                                                       {0x111218, 0x000000},
+                                                       {0x132433, 0x0A121B},
+                                                       {0xF5F6F9, 0xE1E5EE},
+                                                       {0x2A2033, 0x171B2C}};
+static_assert(std::size(MenuGradients) == std::size(MenuThemeNames));
+
+// Chosen colors are used exactly.
+inline UINT32 MenuGradientTop(const MenuPalette& palette)
+{
+    return CustomMenuColor(MenuColor::Background) != UseThemeColor
+               ? palette.app
+               : MenuGradients[std::clamp(g_menuTheme, 0, int(std::size(MenuGradients)) - 1)].top;
+}
+
+inline UINT32 MenuGradientBottom(const MenuPalette& palette)
+{
+    if (const auto custom = CustomMenuColor(MenuColor::GradientEnd); custom != UseThemeColor)
+        return custom;
+    if (CustomMenuColor(MenuColor::Background) != UseThemeColor)
+        return MixColor(palette.app, 0x000000u, palette.light ? .07f : .35f);
+    return MenuGradients[std::clamp(g_menuTheme, 0, int(std::size(MenuGradients)) - 1)].bottom;
+}
+
+// How much a field differs from the background behind it.
+inline float MenuFieldShade(const MenuPalette& palette)
+{
+    return palette.light ? .06f : .04f;
+}
+
 inline UINT32 MenuFieldFill(const MenuPalette& palette)
 {
-    return MixColor(palette.app, palette.light ? 0x000000u : 0xFFFFFFu, palette.light ? .06f : .04f);
+    return MixColor(palette.app, palette.light ? 0x000000u : 0xFFFFFFu, MenuFieldShade(palette));
+}
+
+// The window background at a height: 0 is the top, 1 the bottom.
+inline UINT32 MenuBackgroundAt(const MenuPalette& palette, float at)
+{
+    return g_menuGradient ? MixColor(MenuGradientTop(palette), MenuGradientBottom(palette), std::clamp(at, 0.f, 1.f))
+                          : palette.app;
+}
+
+// A field at that height; lists that open from it continue its color.
+inline UINT32 MenuFieldAt(const MenuPalette& palette, float at)
+{
+    return MixColor(MenuBackgroundAt(palette, at), palette.light ? 0x000000u : 0xFFFFFFu, MenuFieldShade(palette));
+}
+
+// Notes, questions and buttons above the page: a little lighter than the
+// background at their height, in the light theme darker.
+inline UINT32 MenuFloatingAt(const MenuPalette& palette, float at)
+{
+    return g_menuGradient ? MixColor(MenuBackgroundAt(palette, at),
+                                     palette.light ? 0x000000u : 0xFFFFFFu,
+                                     palette.light ? .04f : .07f)
+                          : palette.cardHeader;
+}
+
+// The screen area one gradient covers: the whole settings window with its
+// title and buttons, or only the menu where a player's own window surrounds it.
+inline RECT MenuGradientArea(HWND window)
+{
+    RECT area = {};
+    const HWND root = GetAncestor(window, GA_ROOT);
+    const HWND whole = root && GetPropW(root, OpenMenuMark) ? root : window;
+    if (GetClientRect(whole, &area))
+        MapWindowPoints(whole, nullptr, reinterpret_cast<POINT*>(&area), 2);
+    return area;
+}
+
+inline float MenuGradientAt(const RECT& area, float screenY)
+{
+    return std::clamp((screenY - float(area.top)) / float(std::max(1L, area.bottom - area.top)), 0.f, 1.f);
 }
 
 inline UINT32 WindowsAccent()
@@ -294,12 +390,14 @@ inline MenuPalette CurrentMenuPalette()
         p.glassMid = p.app;
     }
     p.sidebar = p.app;
-    if (customBackground != UseThemeColor || customText != UseThemeColor)
+    const bool customEnd = g_menuGradient && CustomMenuColor(MenuColor::GradientEnd) != UseThemeColor;
+    const UINT32 second = customEnd ? CustomMenuColor(MenuColor::GradientEnd) : p.cardHeader;
+    if (customBackground != UseThemeColor || customText != UseThemeColor || customEnd)
     {
         const UINT32 ink = customText != UseThemeColor ? customText : (p.light ? 0x1B1D24u : 0xF2F3F5u);
-        p.textMain = ReadableMenuColor(ink, p.app, p.cardHeader, 5.f);
-        p.textMuted = ReadableMenuColor(MixColor(p.textMain, p.app, .20f), p.app, p.cardHeader, 4.5f);
-        p.textDim = ReadableMenuColor(MixColor(p.textMain, p.app, .36f), p.app, p.cardHeader, 3.5f);
+        p.textMain = ReadableMenuColor(ink, p.app, second, 5.f);
+        p.textMuted = ReadableMenuColor(MixColor(p.textMain, p.app, .20f), p.app, second, 4.5f);
+        p.textDim = ReadableMenuColor(MixColor(p.textMain, p.app, .36f), p.app, second, 3.5f);
     }
     if (customAccent != UseThemeColor || customBackground != UseThemeColor)
     {
@@ -332,13 +430,36 @@ inline MenuPalette CurrentMenuPalette()
     return p;
 }
 
+// Paints that background into a part of a window, given in its client pixels.
+inline void FillMenuBackground(HWND window, HDC dc, const RECT& part)
+{
+    const auto palette = CurrentMenuPalette();
+    const RECT area = MenuGradientArea(window);
+    POINT origin = {};
+    ClientToScreen(window, &origin);
+    const auto colorAt = [&](LONG y)
+    { return MenuBackgroundAt(palette, MenuGradientAt(area, float(origin.y + y) + .5f)); };
+    const auto brush = static_cast<HBRUSH>(GetStockObject(DC_BRUSH));
+    for (LONG y = part.top; y < part.bottom;)
+    {
+        const UINT32 color = colorAt(y);
+        RECT band = {part.left, y, part.right, y + 1};
+        while (band.bottom < part.bottom && colorAt(band.bottom) == color)
+            ++band.bottom;
+        SetDCBrushColor(dc, MenuColorRef(color));
+        FillRect(dc, &band, brush);
+        y = band.bottom;
+    }
+}
+
 // Title bar of the window that hosts the menu.
 inline void ApplyMenuFrameColors(HWND root)
 {
     const auto p = CurrentMenuPalette();
     const BOOL dark = !p.light;
     DwmSetWindowAttribute(root, 20 /* DWMWA_USE_IMMERSIVE_DARK_MODE */, &dark, sizeof(dark));
-    const COLORREF caption = MenuColorRef(p.app), text = MenuColorRef(p.textMain), border = MenuColorRef(p.border);
+    const COLORREF caption = MenuColorRef(g_menuGradient ? MenuGradientTop(p) : p.app), text = MenuColorRef(p.textMain),
+                   border = MenuColorRef(p.border);
     DwmSetWindowAttribute(root, 35 /* DWMWA_CAPTION_COLOR */, &caption, sizeof(caption));
     DwmSetWindowAttribute(root, 36 /* DWMWA_TEXT_COLOR */, &text, sizeof(text));
     DwmSetWindowAttribute(root, 34 /* DWMWA_BORDER_COLOR */, &border, sizeof(border));

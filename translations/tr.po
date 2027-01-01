@@ -588,6 +588,22 @@ msgid "Choose Color…"
 msgstr "Renk Seçin…"
 
 #. Setting name (General > Menu Appearance)
+msgid "Background Gradient"
+msgstr "Arka Plan Gradyanı"
+
+#. Setting description (General > Menu Appearance > Background Gradient)
+msgid "The window background changes its color from top to bottom."
+msgstr "Pencere arka planının rengi yukarıdan aşağıya değişir."
+
+#. Setting name (General > Menu Appearance)
+msgid "Background Bottom"
+msgstr "Arka Plan Altı"
+
+#. Setting description (General > Menu Appearance > Background Bottom)
+msgid "Color at the bottom of the gradient."
+msgstr "Gradyanın alt ucundaki renk."
+
+#. Setting name (General > Menu Appearance)
 msgid "Menu Text"
 msgstr "Menü Yazıları"
 

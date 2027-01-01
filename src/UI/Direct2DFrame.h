@@ -35,6 +35,15 @@ class Direct2DFrame
         return background;
     }
 
+    // The background of the menu continues behind the title and the buttons.
+    void FillBackground(HWND window, HDC dc, const RECT& part)
+    {
+        if (g_menuGradient)
+            FillMenuBackground(window, dc, part);
+        else
+            FillRect(dc, &part, Background());
+    }
+
     std::wstring originalTitle;
     LONG_PTR originalExStyle = 0, originalStyle = 0;
     HWND closeButton = nullptr, titleLabel = nullptr;
@@ -64,6 +73,7 @@ class Direct2DFrame
 
     std::vector<Button> buttons;
     bool layout = false, attaching = false;
+    LONG paintedHeight = 0;
 
     // The player disables its window while this modal frame is open. It is
     // enabled again so playback stays controllable; OwnerProc keeps closing
@@ -166,7 +176,7 @@ class Direct2DFrame
 
     void DrawChrome(HWND control, HDC dc, RECT bounds)
     {
-        FillRect(dc, &bounds, Background());
+        FillBackground(control, dc, bounds);
         if (control == titleLabel)
         {
             auto font = SelectObject(dc, titleFont);
@@ -216,7 +226,7 @@ class Direct2DFrame
         {
             RECT bounds;
             GetClientRect(h, &bounds);
-            FillRect(reinterpret_cast<HDC>(w), &bounds, self->Background());
+            self->FillBackground(h, reinterpret_cast<HDC>(w), bounds);
             return 1;
         }
         if (msg == WM_PAINT)
@@ -308,7 +318,7 @@ class Direct2DFrame
         {
             RECT bounds;
             GetClientRect(h, &bounds);
-            FillRect(reinterpret_cast<HDC>(w), &bounds, self->Background());
+            self->FillBackground(h, reinterpret_cast<HDC>(w), bounds);
             return 1;
         }
         if (msg == WM_NCDESTROY)
@@ -335,7 +345,7 @@ class Direct2DFrame
             HDC dc = BeginPaint(h, &paint);
             RECT bounds;
             GetClientRect(h, &bounds);
-            FillRect(dc, &bounds, self->Background());
+            self->FillBackground(h, dc, bounds);
             EndPaint(h, &paint);
             return 0;
         }
@@ -493,6 +503,10 @@ class Direct2DFrame
             }
         if (tab)
             ShowWindow(tab, SW_HIDE);
+        // The gradient spans the window: another height changes every part of it.
+        if (g_menuGradient && client.bottom != paintedHeight)
+            RedrawWindow(host, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN);
+        paintedHeight = client.bottom;
         layout = false;
     }
 
@@ -626,7 +640,7 @@ class Direct2DFrame
         {
             RECT r;
             GetClientRect(h, &r);
-            FillRect(reinterpret_cast<HDC>(w), &r, self->Background());
+            self->FillBackground(h, reinterpret_cast<HDC>(w), r);
             return 1;
         }
         if (msg == WM_CTLCOLORDLG || msg == WM_CTLCOLORSTATIC)
@@ -641,16 +655,16 @@ class Direct2DFrame
             auto draw = reinterpret_cast<DRAWITEMSTRUCT*>(l);
             if (draw && draw->CtlType == ODT_BUTTON && draw->CtlID == CloseId)
             {
-                HBRUSH hover = nullptr;
+                self->FillBackground(draw->hwndItem, draw->hDC, draw->rcItem);
                 if (self->closeHovered || (draw->itemState & ODS_SELECTED))
                 {
                     const auto palette = CurrentMenuPalette();
-                    hover = CreateSolidBrush(MenuColorRef(
-                        MixColor(palette.app, palette.textMain, draw->itemState & ODS_SELECTED ? .2f : .1f)));
-                }
-                FillRect(draw->hDC, &draw->rcItem, hover ? hover : self->Background());
-                if (hover)
+                    const UINT32 base = g_menuGradient ? MenuGradientTop(palette) : palette.app;
+                    HBRUSH hover = CreateSolidBrush(
+                        MenuColorRef(MixColor(base, palette.textMain, draw->itemState & ODS_SELECTED ? .2f : .1f)));
+                    FillRect(draw->hDC, &draw->rcItem, hover);
                     DeleteObject(hover);
+                }
                 const int dpi = int(GetDpiForWindow(h));
                 const int radius = MulDiv(7, dpi, 96), cx = (draw->rcItem.left + draw->rcItem.right) / 2,
                           cy = (draw->rcItem.top + draw->rcItem.bottom) / 2;
@@ -668,13 +682,17 @@ class Direct2DFrame
             if (draw && draw->CtlType == ODT_BUTTON && (draw->CtlID == IDOK || draw->CtlID == IDCANCEL))
             {
                 const bool pressed = (draw->itemState & ODS_SELECTED) != 0;
-                FillRect(draw->hDC, &draw->rcItem, self->Background());
+                self->FillBackground(draw->hwndItem, draw->hDC, draw->rcItem);
                 const auto palette = CurrentMenuPalette();
                 const bool hovered = self->hoveredButton == draw->hwndItem;
+                RECT place = {};
+                GetWindowRect(draw->hwndItem, &place);
+                const UINT32 face =
+                    MenuFloatingAt(palette, MenuGradientAt(MenuGradientArea(h), (place.top + place.bottom) / 2.f));
                 HBRUSH fill = CreateSolidBrush(
                     MenuColorRef(pressed   ? palette.activeBg
-                                 : hovered ? MixColor(palette.cardHeader, palette.accent, palette.light ? .14f : .22f)
-                                           : palette.cardHeader));
+                                 : hovered ? MixColor(face, palette.accent, palette.light ? .14f : .22f)
+                                           : face));
                 const int diameter = MulDiv(12, int(GetDpiForWindow(h)), 96);
                 HRGN shape = CreateRoundRectRgn(draw->rcItem.left,
                                                 draw->rcItem.top,

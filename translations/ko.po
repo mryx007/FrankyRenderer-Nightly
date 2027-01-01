@@ -574,6 +574,22 @@ msgid "Choose Color…"
 msgstr "색 선택…"
 
 #. Setting name (General > Menu Appearance)
+msgid "Background Gradient"
+msgstr "배경 그라데이션"
+
+#. Setting description (General > Menu Appearance > Background Gradient)
+msgid "The window background changes its color from top to bottom."
+msgstr "창 배경색이 위에서 아래로 바뀝니다."
+
+#. Setting name (General > Menu Appearance)
+msgid "Background Bottom"
+msgstr "배경 아래쪽"
+
+#. Setting description (General > Menu Appearance > Background Bottom)
+msgid "Color at the bottom of the gradient."
+msgstr "그라데이션 아래쪽 끝의 색입니다."
+
+#. Setting name (General > Menu Appearance)
 msgid "Menu Text"
 msgstr "메뉴 글자"
 

@@ -584,6 +584,22 @@ msgid "Choose Color…"
 msgstr "Farbe wählen…"
 
 #. Setting name (General > Menu Appearance)
+msgid "Background Gradient"
+msgstr "Hintergrundverlauf"
+
+#. Setting description (General > Menu Appearance > Background Gradient)
+msgid "The window background changes its color from top to bottom."
+msgstr "Der Fensterhintergrund ändert seine Farbe von oben nach unten."
+
+#. Setting name (General > Menu Appearance)
+msgid "Background Bottom"
+msgstr "Hintergrund unten"
+
+#. Setting description (General > Menu Appearance > Background Bottom)
+msgid "Color at the bottom of the gradient."
+msgstr "Farbe am unteren Ende des Verlaufs."
+
+#. Setting name (General > Menu Appearance)
 msgid "Menu Text"
 msgstr "Menüschrift"
 

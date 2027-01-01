@@ -338,9 +338,14 @@ struct HitRegion
     D2D1_RECT_F trackRect = {};
 };
 
+// Corners of buttons, fields and lists; the same as the search box.
+static constexpr float FieldRadius = 6.f;
+
 static UINT32 SettingTextColor(const MenuPalette& palette)
 {
     const auto ink = palette.light ? palette.textMain : MixColor(palette.textMain, palette.app, .12f);
+    if (g_menuGradient && CustomMenuColor(MenuColor::GradientEnd) != UseThemeColor)
+        return ReadableMenuColor(ink, MenuGradientTop(palette), MenuGradientBottom(palette), 4.5f);
     if (CustomMenuColor(MenuColor::Background) != UseThemeColor || CustomMenuColor(MenuColor::Text) != UseThemeColor)
         return ReadableMenuColor(ink, palette.app, MenuFieldFill(palette), 4.5f);
     return ink;
@@ -526,6 +531,64 @@ class Direct2DHostWindow
             SetTimer(m_hwnd, 17, AnimationTick, nullptr);
         }
         return position;
+    }
+
+    // A text box has one solid color: that of the field it covers.
+    UINT32 EditBackground(const MenuPalette& palette, HWND edit) const
+    {
+        RECT box = {};
+        GetWindowRect(edit, &box);
+        return MenuFieldAt(palette, MenuGradientAt(MenuGradientArea(m_hwnd), (box.top + box.bottom) / 2.f));
+    }
+
+    // The accent rises from the line of the active tab and fades out completely.
+    void DrawTabGlow(const D2D1_RECT_F& area)
+    {
+        const auto palette = CurrentMenuPalette();
+        const D2D1_GRADIENT_STOP stops[] = {{0.f, D2D1::ColorF(palette.accent, .09f)},
+                                            {.5f, D2D1::ColorF(palette.accent, .03f)},
+                                            {1.f, D2D1::ColorF(palette.accent, 0.f)}};
+        ComPtr<ID2D1GradientStopCollection> collection;
+        ComPtr<ID2D1LinearGradientBrush> brush;
+        if (SUCCEEDED(m_pRenderTarget->CreateGradientStopCollection(stops, 3, &collection)) &&
+            SUCCEEDED(m_pRenderTarget->CreateLinearGradientBrush(
+                D2D1::LinearGradientBrushProperties(D2D1::Point2F(0, area.bottom), D2D1::Point2F(0, area.top)),
+                collection.Get(),
+                &brush)))
+            m_pRenderTarget->FillRectangle(area, brush.Get());
+    }
+
+    // Top and bottom of the gradient in this view's coordinates.
+    D2D1_POINT_2F GradientSpan() const
+    {
+        const RECT area = MenuGradientArea(m_hwnd);
+        POINT origin = {};
+        ClientToScreen(m_hwnd, &origin);
+        return D2D1::Point2F(float(area.top - origin.y) / Scale(), float(area.bottom - origin.y) / Scale());
+    }
+
+    ID2D1Brush* FloatingFill(const D2D1_RECT_F& box)
+    {
+        const auto span = GradientSpan();
+        const float at = ((box.top + box.bottom) / 2 - span.x) / std::max(1.f, span.y - span.x);
+        m_brushBgCardHeader->SetColor(D2D1::ColorF(MenuFloatingAt(CurrentMenuPalette(), at)));
+        return m_brushBgCardHeader.Get();
+    }
+
+    void DrawBackgroundGradient(const D2D1_SIZE_F& size)
+    {
+        const auto palette = CurrentMenuPalette();
+        const auto span = GradientSpan();
+        const D2D1_GRADIENT_STOP stops[] = {{0.f, D2D1::ColorF(MenuGradientTop(palette))},
+                                            {1.f, D2D1::ColorF(MenuGradientBottom(palette))}};
+        ComPtr<ID2D1GradientStopCollection> collection;
+        ComPtr<ID2D1LinearGradientBrush> brush;
+        if (SUCCEEDED(m_pRenderTarget->CreateGradientStopCollection(stops, 2, &collection)) &&
+            SUCCEEDED(m_pRenderTarget->CreateLinearGradientBrush(
+                D2D1::LinearGradientBrushProperties(D2D1::Point2F(0, span.x), D2D1::Point2F(0, span.y)),
+                collection.Get(),
+                &brush)))
+            m_pRenderTarget->FillRectangle(D2D1::RectF(0, 0, size.width, size.height), brush.Get());
     }
 
     void DrawInteractionFeedback()
@@ -881,6 +944,8 @@ static UINT32 MenuColorValue(MenuColor role)
         return palette.app;
     case MenuColor::Text:
         return palette.textMain;
+    case MenuColor::GradientEnd:
+        return MenuGradientBottom(CurrentMenuPalette());
     case MenuColor::Accent:
         return palette.accent;
     }
@@ -1007,6 +1072,23 @@ static std::vector<D2DPage> PreviewPages(PlaceboSettings& settings)
         look.controls.push_back(choice(L"Accent Color", L"", MenuAccentNames, &g_menuAccent, false));
         look.controls.push_back(MenuColorPicker(
             L"Window Background", L"Background across the entire settings window.", MenuColor::Background));
+        {
+            D2DControl gradient;
+            gradient.name = L"Background Gradient";
+            gradient.desc = L"The window background changes its color from top to bottom.";
+            gradient.kind = ControlKind::Toggle;
+            gradient.maxVal = 1.f;
+            gradient.stepVal = 1.f;
+            gradient.get = [] { return g_menuGradient ? 1.f : 0.f; };
+            gradient.set = [](float value) { SetMenuGradient(value != 0.f); };
+            gradient.defaultValue = [] { return 1.f; };
+            gradient.reset = [] { SetMenuGradient(true); };
+            look.controls.push_back(std::move(gradient));
+        }
+        auto gradientEnd =
+            MenuColorPicker(L"Background Bottom", L"Color at the bottom of the gradient.", MenuColor::GradientEnd);
+        gradientEnd.enabled = [] { return g_menuGradient; };
+        look.controls.push_back(std::move(gradientEnd));
         look.controls.push_back(MenuColorPicker(L"Menu Text", L"Text color for the settings menu.", MenuColor::Text));
         look.controls.push_back(MenuColorPicker(
             L"Menu Highlights", L"Color of active icons, tabs, switches and focus.", MenuColor::Accent));
@@ -1418,7 +1500,10 @@ HRESULT Direct2DHostWindow::CreateDeviceResources()
     m_pRenderTarget->CreateSolidColorBrush(D2D1::ColorF(p.textDim), m_brushTextDim.GetAddressOf());
     m_pRenderTarget->CreateSolidColorBrush(D2D1::ColorF(p.accent), m_brushAccent.GetAddressOf());
     m_pRenderTarget->CreateSolidColorBrush(D2D1::ColorF(p.accentHover), m_brushAccentHover.GetAddressOf());
-    m_pRenderTarget->CreateSolidColorBrush(D2D1::ColorF(MenuFieldFill(p)), m_brushFieldBg.GetAddressOf());
+    m_pRenderTarget->CreateSolidColorBrush(g_menuGradient
+                                               ? D2D1::ColorF(p.light ? 0x000000u : 0xFFFFFFu, MenuFieldShade(p))
+                                               : D2D1::ColorF(MenuFieldFill(p)),
+                                           m_brushFieldBg.GetAddressOf());
     m_pRenderTarget->CreateSolidColorBrush(D2D1::ColorF(p.accent, .08f), m_brushHoverBg.GetAddressOf());
     m_pRenderTarget->CreateSolidColorBrush(D2D1::ColorF(p.activeBg), m_brushActiveBg.GetAddressOf());
     m_pRenderTarget->CreateSolidColorBrush(D2D1::ColorF(p.toggleOn), m_brushToggleOn.GetAddressOf());
@@ -1517,6 +1602,8 @@ void Direct2DHostWindow::Render()
     D2D1_SIZE_F size = m_pRenderTarget->GetSize();
     m_pRenderTarget->BeginDraw();
     m_pRenderTarget->Clear(D2D1::ColorF(CurrentMenuPalette().app));
+    if (g_menuGradient)
+        DrawBackgroundGradient(size);
 
     const float sidebarWidth = g_menuShowSidebar ? IconRailWidth : 0.f;
     const float contentX = g_menuShowSidebar ? IconRailWidth : 16.f;
@@ -1579,7 +1666,8 @@ void Direct2DHostWindow::Render()
             const auto rect = D2D1::RectF(actionsRight - width, currentY + 57.f, actionsRight, currentY + 83.f);
             const auto opacity = m_brushFieldBg->GetOpacity();
             m_brushFieldBg->SetOpacity(.5f);
-            m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(rect, 4.f, 4.f), m_brushFieldBg.Get());
+            m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(rect, FieldRadius, FieldRadius),
+                                                  m_brushFieldBg.Get());
             m_brushFieldBg->SetOpacity(opacity);
             const auto paragraph = m_fmtNav->GetParagraphAlignment();
             m_fmtNav->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
@@ -1611,10 +1699,11 @@ void Direct2DHostWindow::Render()
         if (m_unsaved)
             swprintf_s(label, Tr(L"Save (%d)").c_str(), m_unsaved);
         const auto save = D2D1::RectF(actionsRight - 104.f, currentY + 54.f, actionsRight, currentY + 86.f);
-        m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(save, 5, 5),
+        m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(save, FieldRadius, FieldRadius),
                                               m_unsaved ? m_brushActiveBg.Get() : m_brushFieldBg.Get());
-        m_pRenderTarget->DrawRoundedRectangle(
-            D2D1::RoundedRect(save, 5, 5), m_unsaved ? m_brushAccent.Get() : m_brushBorderCard.Get(), .7f);
+        m_pRenderTarget->DrawRoundedRectangle(D2D1::RoundedRect(save, FieldRadius, FieldRadius),
+                                              m_unsaved ? m_brushAccent.Get() : m_brushBorderCard.Get(),
+                                              .7f);
         m_fmtNav->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
         m_pRenderTarget->DrawText(label,
                                   UINT32(wcslen(label)),
@@ -1698,7 +1787,7 @@ void Direct2DHostWindow::Render()
         if (right > contentX + 30.f)
         {
             const auto box = D2D1::RectF(contentX, currentY + 2.f, right, currentY + 30.f);
-            const auto field = D2D1::RoundedRect(box, 6.f, 6.f);
+            const auto field = D2D1::RoundedRect(box, FieldRadius, FieldRadius);
             m_pRenderTarget->FillRoundedRectangle(field, m_brushFieldBg.Get());
             m_pRenderTarget->DrawRoundedRectangle(field, m_brushBorderCard.Get(), .65f);
             m_pRenderTarget->DrawText(title.c_str(),
@@ -1773,7 +1862,7 @@ void Direct2DHostWindow::Render()
                         tabY += 44.f;
                         tabX = contentX;
                     }
-                    const auto rect = D2D1::RectF(tabX, tabY, tabX + width, tabY + 36.f);
+                    const auto rect = D2D1::RectF(tabX, tabY, tabX + width, tabY + 34.f);
                     tabRects.push_back(rect);
                     if (tabRows.empty() || tabRows.back().top != tabY)
                         tabRows.push_back(rect);
@@ -1801,8 +1890,9 @@ void Direct2DHostWindow::Render()
                     if (selected)
                     {
                         auto* underline = m_brushAccent.Get();
-                        m_pRenderTarget->DrawLine(D2D1::Point2F(tab.left + 16.f, tab.bottom),
-                                                  D2D1::Point2F(tab.right - 16.f, tab.bottom),
+                        DrawTabGlow(D2D1::RectF(tab.left + 8.f, tab.top + 6.f, tab.right - 8.f, tab.bottom));
+                        m_pRenderTarget->DrawLine(D2D1::Point2F(tab.left + 8.f, tab.bottom),
+                                                  D2D1::Point2F(tab.right - 8.f, tab.bottom),
                                                   underline,
                                                   2.f);
                     }
@@ -1814,13 +1904,15 @@ void Direct2DHostWindow::Render()
                     m_fmtTab->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
                     auto labelRect = tab;
                     labelRect.right -= closeWidth;
+                    labelRect.top += 3.f; // centred in the box of the active tab
                     // Hover brightens the label; selection is marked by the accent underline.
                     ID2D1Brush* textBrush = selected               ? m_brushAccent.Get()
                                             : int(i) == m_hoverTab ? m_brushTextMain.Get()
                                                                    : m_brushTextMuted.Get();
                     if (adds)
                     {
-                        const auto center = D2D1::Point2F((tab.left + tab.right) / 2, (tab.top + tab.bottom) / 2);
+                        const auto center =
+                            D2D1::Point2F((tab.left + tab.right) / 2, (labelRect.top + labelRect.bottom) / 2);
                         m_pRenderTarget->DrawLine(D2D1::Point2F(center.x - 6.f, center.y),
                                                   D2D1::Point2F(center.x + 6.f, center.y),
                                                   textBrush,
@@ -1843,7 +1935,7 @@ void Direct2DHostWindow::Render()
                             D2D1::RectF(tab.right - 28.f, tab.top + 4.f, tab.right - 6.f, tab.bottom - 4.f);
                         // Drawn as two strokes: crisper and larger than a text glyph.
                         const auto center =
-                            D2D1::Point2F((close.left + close.right) / 2, (close.top + close.bottom) / 2);
+                            D2D1::Point2F((close.left + close.right) / 2, (labelRect.top + labelRect.bottom) / 2);
                         m_pRenderTarget->DrawLine(D2D1::Point2F(center.x - 4.5f, center.y - 4.5f),
                                                   D2D1::Point2F(center.x + 4.5f, center.y + 4.5f),
                                                   textBrush,
@@ -2070,7 +2162,8 @@ void Direct2DHostWindow::Render()
                                   currentY + 14 + ShaderListRows * 32,
                                   contentX + contentW - 16,
                                   currentY + 44 + ShaderListRows * 32);
-        m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(button, 2, 2), m_brushFieldBg.Get());
+        m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(button, FieldRadius, FieldRadius),
+                                              m_brushFieldBg.Get());
         const auto allOff = Tr(L"All Off");
         const auto paragraph = m_fmtNav->GetParagraphAlignment();
         m_fmtNav->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
@@ -2330,7 +2423,7 @@ void Direct2DHostWindow::Render()
             const auto drawKeyField = [&](const D2D1_RECT_F& r)
             {
                 const bool capturing = m_shortcutCapture == ctrl.shortcut;
-                const auto rounded = D2D1::RoundedRect(r, 2, 2);
+                const auto rounded = D2D1::RoundedRect(r, FieldRadius, FieldRadius);
                 m_pRenderTarget->FillRoundedRectangle(rounded, m_brushFieldBg.Get());
                 if (capturing)
                     m_pRenderTarget->DrawRoundedRectangle(rounded, m_brushAccent.Get(), 1.f);
@@ -2470,7 +2563,7 @@ void Direct2DHostWindow::Render()
                     const float textWidth = TextWidth(label, m_fmtNav.Get(), 2000, float(label.size()) * 8.f);
                     const auto tab = D2D1::RectF(tabX, rowY + 12.f, tabX + std::ceil(textWidth) + 32.f, rowY + 42.f);
                     const bool selected = int(ctrl.Value()) == choice.value;
-                    m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(tab, 2, 2),
+                    m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(tab, FieldRadius, FieldRadius),
                                                           selected ? m_brushActiveBg.Get() : m_brushFieldBg.Get());
                     if (selected)
                         m_pRenderTarget->DrawLine(D2D1::Point2F(tab.left + 8.f, tab.bottom),
@@ -2645,7 +2738,8 @@ void Direct2DHostWindow::Render()
                 const float numBoxX = plusX - gap - numBoxW;
                 const float minusX = numBoxX - gap - buttonW;
                 const auto numRect = D2D1::RectF(numBoxX, rowY + 13.f, numBoxX + numBoxW, rowY + 41.f);
-                m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(numRect, 2.f, 2.f), m_brushFieldBg.Get());
+                m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(numRect, FieldRadius, FieldRadius),
+                                                      m_brushFieldBg.Get());
                 const auto value = NumberText(ctrl, ctrl.Value());
                 m_pRenderTarget->DrawText(value.c_str(),
                                           UINT32(value.size()),
@@ -2663,7 +2757,8 @@ void Direct2DHostWindow::Render()
                     const auto rect = D2D1::RectF(left, rowY + 13.f, left + buttonW, rowY + 41.f);
                     const bool available =
                         enabled && (increase ? ctrl.Value() < ctrl.maxVal : ctrl.Value() > ctrl.minVal);
-                    m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(rect, 4, 4), m_brushFieldBg.Get());
+                    m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(rect, FieldRadius, FieldRadius),
+                                                          m_brushFieldBg.Get());
                     const float cx = left + buttonW / 2.f, cy = rowY + 27.f;
                     auto brush = available ? m_brushTextMain.Get() : m_brushTextDim.Get();
                     m_pRenderTarget->DrawLine(D2D1::Point2F(cx - 4, cy), D2D1::Point2F(cx + 4, cy), brush, 1.5f);
@@ -2691,7 +2786,7 @@ void Direct2DHostWindow::Render()
                 float boxY = rowY + 13.0f;
 
                 D2D1_RECT_F dropRect = D2D1::RectF(boxX, boxY, boxX + boxW, boxY + boxH);
-                D2D1_ROUNDED_RECT roundedDrop = D2D1::RoundedRect(dropRect, 2.f, 2.f);
+                D2D1_ROUNDED_RECT roundedDrop = D2D1::RoundedRect(dropRect, FieldRadius, FieldRadius);
                 m_pRenderTarget->FillRoundedRectangle(roundedDrop, m_brushFieldBg.Get());
 
                 // Find selected label
@@ -2736,7 +2831,7 @@ void Direct2DHostWindow::Render()
             else if (ctrl.kind == ControlKind::Text)
             {
                 D2D1_RECT_F r = D2D1::RectF(rightEdge - 220, rowY + 13, rightEdge, rowY + 41);
-                const D2D1_ROUNDED_RECT rounded = D2D1::RoundedRect(r, 2.f, 2.f);
+                const D2D1_ROUNDED_RECT rounded = D2D1::RoundedRect(r, FieldRadius, FieldRadius);
                 m_pRenderTarget->FillRoundedRectangle(rounded, m_brushFieldBg.Get());
                 const auto value = ctrl.getText ? ctrl.getText() : std::wstring();
                 const auto& shown = value.empty() ? ctrl.placeholder : value;
@@ -2764,7 +2859,8 @@ void Direct2DHostWindow::Render()
             else if (ctrl.kind == ControlKind::Action)
             {
                 D2D1_RECT_F r = D2D1::RectF(rightEdge - 220, rowY + 13, rightEdge, rowY + 41);
-                m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(r, 2, 2), m_brushFieldBg.Get());
+                m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(r, FieldRadius, FieldRadius),
+                                                      m_brushFieldBg.Get());
                 // Same font as the choice boxes beside them.
                 auto text = r;
                 text.left += 10;
@@ -2918,7 +3014,7 @@ void Direct2DHostWindow::Render()
             }
             top = std::clamp(top, gap, std::max(gap, size.height - height - gap));
             const auto box = D2D1::RectF(left, top, left + width, top + height);
-            m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(box, 3.f, 3.f), m_brushBgCardHeader.Get());
+            m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(box, FieldRadius, FieldRadius), FloatingFill(box));
             m_pRenderTarget->PushAxisAlignedClip(box, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
             m_pRenderTarget->DrawTextLayout(
                 D2D1::Point2F(left + padX, top + padY), layout, m_brushTextMain.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
@@ -2984,7 +3080,7 @@ void Direct2DHostWindow::Changed()
 void Direct2DHostWindow::DrawSearchBox(D2D1_RECT_F box)
 {
     m_searchBox = box;
-    const auto rounded = D2D1::RoundedRect(box, 6, 6);
+    const auto rounded = D2D1::RoundedRect(box, FieldRadius, FieldRadius);
     m_pRenderTarget->FillRoundedRectangle(rounded, m_brushFieldBg.Get());
     m_pRenderTarget->DrawRoundedRectangle(
         rounded, m_searchFocused ? m_brushAccent.Get() : m_brushBorderCard.Get(), m_searchFocused ? 1.f : .65f);
@@ -3488,7 +3584,7 @@ void Direct2DHostWindow::DrawToast(D2D1_SIZE_F size)
         return;
     const float w = std::ceil(metrics.width) + 32, h = std::ceil(metrics.height) + 20;
     const auto box = D2D1::RectF((size.width - w) / 2, size.height - h - 20, (size.width + w) / 2, size.height - 20);
-    m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(box, 8, 8), m_brushBgCardHeader.Get());
+    m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(box, 8, 8), FloatingFill(box));
     m_pRenderTarget->DrawRoundedRectangle(D2D1::RoundedRect(box, 8, 8), m_brushAccent.Get(), .7f);
     m_pRenderTarget->DrawTextLayout(D2D1::Point2F(box.left + 16, box.top + 10), layout.Get(), m_brushTextMain.Get());
 }
@@ -3510,7 +3606,7 @@ void Direct2DHostWindow::DrawDeleteDialog(D2D1_SIZE_F size)
 
     const float w = std::min(380.f, size.width - 32.f), h = 158.f;
     m_dialogBox = D2D1::RectF((size.width - w) / 2, (size.height - h) / 2, (size.width + w) / 2, (size.height + h) / 2);
-    m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(m_dialogBox, 10, 10), m_brushBgCardHeader.Get());
+    m_pRenderTarget->FillRoundedRectangle(D2D1::RoundedRect(m_dialogBox, 10, 10), FloatingFill(m_dialogBox));
     m_pRenderTarget->DrawRoundedRectangle(D2D1::RoundedRect(m_dialogBox, 10, 10), m_brushBorderCard.Get(), 1);
 
     const auto title = Tr(L"Delete profile?");
@@ -3541,7 +3637,7 @@ void Direct2DHostWindow::DrawDeleteDialog(D2D1_SIZE_F size)
     };
     const auto button = [&](const D2D1_RECT_F& r, const std::wstring& text, bool destructive)
     {
-        const auto rounded = D2D1::RoundedRect(r, 6, 6);
+        const auto rounded = D2D1::RoundedRect(r, FieldRadius, FieldRadius);
         if (destructive)
         {
             danger->SetOpacity(over(r) ? 1.f : .85f);
@@ -4859,7 +4955,7 @@ LRESULT CALLBACK Direct2DHostWindow::WndProc(HWND hwnd, UINT msg, WPARAM wParam,
         {
             const auto palette = CurrentMenuPalette();
             const bool searchField = !pThis->m_editControl && !pThis->m_renamingDisplay;
-            const auto background = MenuColorRef(MenuFieldFill(palette));
+            const auto background = MenuColorRef(pThis->EditBackground(palette, reinterpret_cast<HWND>(lParam)));
             const auto dc = reinterpret_cast<HDC>(wParam);
             SetTextColor(dc, MenuColorRef(searchField ? palette.textMain : SettingTextColor(palette)));
             SetBkColor(dc, background);
