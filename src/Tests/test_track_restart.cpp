@@ -19,6 +19,26 @@ static void Check(HRESULT hr, const char* what)
     }
 }
 
+// Waits like a player's window thread: it keeps taking its messages.
+static void PumpFor(DWORD milliseconds)
+{
+    const auto end = GetTickCount64() + milliseconds;
+    do
+    {
+        MSG message;
+        while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE))
+        {
+            TranslateMessage(&message);
+            DispatchMessageW(&message);
+        }
+        Sleep(1);
+    } while (GetTickCount64() < end);
+}
+
+// Smooth Motion renders ahead: a picture finished before the resize is still
+// shown at its refresh. Longer than that, shorter than the 50 ms of the hold.
+static constexpr DWORD FinishedPicture = 25;
+
 static void Require(bool ok, const char* what)
 {
     Check(ok ? S_OK : E_FAIL, what);
@@ -475,18 +495,21 @@ class RendererRestartTest
         }
         // Real WinEvent delivery reaches the renderer's separate window thread.
         NotifyWinEvent(EVENT_SYSTEM_MOVESIZESTART, host, OBJID_WINDOW, CHILDID_SELF);
-        Sleep(100);
+        PumpFor(100);
         unsigned beforeMove = presented;
         Require(SetWindowPos(host, nullptr, 10, 10, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE),
                 "move without resize");
         source->output.Send(1, 8);
+        // Smooth Motion shows it at its refresh, still within the 50 ms of a hold.
+        for (int i = 0; i < 4 && presented == beforeMove; ++i)
+            PumpFor(10);
         Require(presented > beforeMove, "moving without resizing never holds presentation");
         NotifyWinEvent(EVENT_SYSTEM_MOVESIZEEND, host, OBJID_WINDOW, CHILDID_SELF);
-        Sleep(50);
+        PumpFor(50);
         NotifyWinEvent(EVENT_SYSTEM_MOVESIZESTART, host, OBJID_WINDOW, CHILDID_SELF);
-        Sleep(100);
+        PumpFor(100);
         Check(video->SetWindowPosition(0, 0, 320, 180), "interactive resize");
-        Sleep(10);
+        PumpFor(FinishedPicture);
         unsigned before = presented;
         for (int i = 8; i < 16; ++i)
             source->output.Send(2, i);
@@ -497,42 +520,42 @@ class RendererRestartTest
         for (int i = 0; i < 8; ++i)
         {
             Check(video->SetWindowPosition(0, 0, 321 + i, 180), "continuous interactive resize");
-            Sleep(10);
+            PumpFor(10);
             Require(presented == before, "continuous size changes keep the displayed frame held");
         }
         for (int i = 0; i < 50 && presented == before; ++i)
-            Sleep(10);
+            PumpFor(10);
         Require(presented > before && red > .1, "size settling resumes the newest picture before mouse release");
         before = presented;
         for (int i = 16; i < 24; ++i)
             source->output.Send(1, i);
         Require(presented > before && green > .1, "video continues while the resize gesture remains open");
         Check(video->SetWindowPosition(0, 0, 360, 200), "continue dragging after settling");
-        Sleep(10);
+        PumpFor(FinishedPicture);
         before = presented;
         for (int i = 24; i < 32; ++i)
             source->output.Send(2, i);
         Require(presented == before, "resuming size changes holds presentation again");
         NotifyWinEvent(EVENT_SYSTEM_MOVESIZEEND, host, OBJID_WINDOW, CHILDID_SELF);
         for (int i = 0; i < 50 && presented == before; ++i)
-            Sleep(10);
+            PumpFor(10);
         Require(presented > before && red > .1, "mouse release resumes immediately");
         Check(control->Pause(), "pause before resize");
         NotifyWinEvent(EVENT_SYSTEM_MOVESIZESTART, host, OBJID_WINDOW, CHILDID_SELF);
-        Sleep(100);
+        PumpFor(100);
         Check(video->SetWindowPosition(0, 0, 400, 224), "paused interactive resize");
-        Sleep(10);
+        PumpFor(10);
         before = presented;
         renderer->Repaint();
         Require(presented == before, "paused resize also holds the displayed frame");
         for (int i = 0; i < 50 && presented == before; ++i)
-            Sleep(10);
+            PumpFor(10);
         Require(presented > before, "paused size settling redraws before mouse release without another sample");
         NotifyWinEvent(EVENT_SYSTEM_MOVESIZEEND, host, OBJID_WINDOW, CHILDID_SELF);
-        Sleep(50);
+        PumpFor(50);
         Check(control->Run(), "resume after resize");
         Check(video->SetWindowPosition(0, 0, 64, 64), "programmatic resize remains live");
-        Sleep(50);
+        PumpFor(50);
         printf(
             "PASS resize holds during changes, resumes on settling before release, holds again on further changes; paused redraw\n");
         before = presented;

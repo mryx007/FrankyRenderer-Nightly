@@ -24,6 +24,7 @@ static void avcheck(int code, const char* message)
         throw std::runtime_error(message);
 }
 
+#include "DolbyVision/PacketAhead.h"
 #include "DolbyVision/BaseLayerMetadataReader.h"
 #include "DirectShow/external/BaseClasses/streams.h"
 #include "DirectShow/Include/IMediaSideData.h"
