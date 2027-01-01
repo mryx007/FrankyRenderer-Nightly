@@ -530,8 +530,8 @@ msgid "Background across the entire settings window."
 msgstr "整个设置窗口的背景色。"
 
 #. Button (General > Menu Appearance > Window Background)
+#. Button (General > Menu Appearance > Background Bottom)
 #. Button (General > Menu Appearance > Menu Text)
-#. Button (General > Menu Appearance > Menu Highlights)
 msgid "Choose Color…"
 msgstr "选择颜色…"
 
