@@ -1743,6 +1743,14 @@ msgid "Offset the picture's brightness. 0 preserves the original level."
 msgstr "Posouvá úroveň jasu obrazu. Hodnota 0 zachová původní úroveň."
 
 #. Setting name (Color > Picture Controls)
+msgid "Black Level Correction (%)"
+msgstr "Korekce úrovně černé (%)"
+
+#. Setting description (Color > Picture Controls > Black Level Correction (%))
+msgid "Turns raised black in a film into real black. Only dark areas change. 0 is off."
+msgstr "Změní zesvětlenou černou ve filmu na skutečnou černou. Mění se jen tmavá místa. 0 je vypnuto."
+
+#. Setting name (Color > Picture Controls)
 #. Setting name (HDR > Shadows)
 #. Setting name (HDR > Midtones)
 msgid "Contrast"

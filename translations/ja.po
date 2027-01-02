@@ -1723,6 +1723,14 @@ msgstr ""
 "映像の明るさをオフセット調整します。0にすると元のレベルが維持されます。"
 
 #. Setting name (Color > Picture Controls)
+msgid "Black Level Correction (%)"
+msgstr "黒レベル補正（%）"
+
+#. Setting description (Color > Picture Controls > Black Level Correction (%))
+msgid "Turns raised black in a film into real black. Only dark areas change. 0 is off."
+msgstr "映画の浮いた黒を本来の黒にします。変わるのは暗い部分だけです。0 でオフ。"
+
+#. Setting name (Color > Picture Controls)
 #. Setting name (HDR > Shadows)
 #. Setting name (HDR > Midtones)
 msgid "Contrast"

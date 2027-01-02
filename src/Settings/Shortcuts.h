@@ -494,6 +494,7 @@ inline void ResetPicture(PlaceboSettings& s)
 {
     const PlaceboSettings defaults;
     s.brightness = defaults.brightness;
+    s.blackLevel = defaults.blackLevel;
     s.contrast = defaults.contrast;
     s.saturation = defaults.saturation;
     s.gamma = defaults.gamma;

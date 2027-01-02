@@ -1760,6 +1760,14 @@ msgid "Offset the picture's brightness. 0 preserves the original level."
 msgstr "Verschiebt die Bildhelligkeit. 0 erhält den ursprünglichen Pegel."
 
 #. Setting name (Color > Picture Controls)
+msgid "Black Level Correction (%)"
+msgstr "Schwarzwert-Korrektur (%)"
+
+#. Setting description (Color > Picture Controls > Black Level Correction (%))
+msgid "Turns raised black in a film into real black. Only dark areas change. 0 is off."
+msgstr "Macht aufgehelltes Schwarz im Film wieder richtig schwarz. Nur dunkle Bereiche ändern sich. 0 ist aus."
+
+#. Setting name (Color > Picture Controls)
 #. Setting name (HDR > Shadows)
 #. Setting name (HDR > Midtones)
 msgid "Contrast"

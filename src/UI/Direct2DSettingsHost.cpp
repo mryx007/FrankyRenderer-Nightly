@@ -281,6 +281,8 @@ static std::wstring NumberText(const D2DControl& control, float value, bool rang
 
 static float NumberStep(const D2DControl& control)
 {
+    if (control.clickStep > 0)
+        return control.clickStep;
     const float step = control.stepVal > 0 ? control.stepVal : 1.f;
     if (control.kind == ControlKind::SliderInt || step >= 1.f)
         return step;

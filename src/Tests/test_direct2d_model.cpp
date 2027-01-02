@@ -169,6 +169,22 @@ int wmain()
         algorithm.set(0);
         Require(!film.enabled(), "Film Detection needs a deinterlacer");
         algorithm.reset();
+        auto& black = find(L"Color Adjustment", L"Picture Controls", L"Black Level Correction (%)");
+        Require(black.Value() == 0 && black.minVal == 0 && black.maxVal == 10 && black.stepVal == .1f,
+                "Black Level Correction is off at first");
+        // Every click of plus and minus is one step, all the way up and back.
+        for (int i = 1; i <= 100; i++)
+        {
+            black.set(AdjustedNumber(black, 1));
+            Require(std::abs(s.blackLevel - i * .1f) < 1e-4f, "plus corrects Black Level by 0.1");
+        }
+        Require(AdjustedNumber(black, 1) == 10 && SUCCEEDED(ValidateSettings(s)), "Black Level Correction ends at 10");
+        for (int i = 99; i >= 0; i--)
+        {
+            black.set(AdjustedNumber(black, -1));
+            Require(std::abs(s.blackLevel - i * .1f) < 1e-4f, "minus takes back 0.1");
+        }
+        black.reset();
         auto& temp = find(L"Color Adjustment", L"Picture Controls", L"Temperature (K)");
         Require(temp.maxVal == 6500, "temperature capped at neutral white");
         temp.set(3000);

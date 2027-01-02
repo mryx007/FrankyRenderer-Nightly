@@ -770,6 +770,9 @@ inline std::vector<D2DPage> BuildD2DPages(PlaceboSettings& s)
             c.controls.push_back(std::move(n));
         };
         picture(L"Brightness", &s.brightness, -1, 1, .02f);
+        auto black = D2DNumber(s, L"Black Level Correction (%)", &s.blackLevel, 0, 10, .1f);
+        black.keyStep = black.clickStep = .1f;
+        c.controls.push_back(std::move(black));
         picture(L"Contrast", &s.contrast, 0, 100, .05f);
         picture(L"Saturation", &s.saturation, 0, 100, .05f);
         picture(L"Gamma", &s.gamma, 0, 100, .05f);

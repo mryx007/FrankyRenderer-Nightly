@@ -23,6 +23,7 @@ template <class F> void Visit(PlaceboSettings& s, F field)
     INI_FIELD(saturation);
     INI_FIELD(contrast);
     INI_FIELD(brightness);
+    INI_FIELD(blackLevel);
     INI_FIELD(gamma);
     INI_FIELD(sdrNits);
     INI_FIELD(deband);

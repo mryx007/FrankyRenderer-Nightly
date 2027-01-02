@@ -51,6 +51,7 @@ struct PlaceboSettings
     float blackCutoff = 1, perceptualStrength = .8f, softclipKnee = .7f;
     BOOL showClipping = FALSE;
     float hue = 0, temperature = 0;
+    float blackLevel = 0; // percent of the signal, 0=off
     BOOL colorAdjustment = TRUE;
     BOOL allowDelayedPeak = FALSE;
     // Shader chain sorted by stage and purpose; off follows userShaders.order.

@@ -35,6 +35,7 @@
 #include "Renderer/BackgroundCompile.h"
 #include "Renderer/NvidiaAppSettings.h"
 #include "Renderer/RenderOptions.h"
+#include "Renderer/BlackLevelHook.h"
 #include "Renderer/TonalHook.h"
 #include "Renderer/OutputGammaHook.h"
 #include "Renderer/SdrWhiteLevel.h"
@@ -155,6 +156,7 @@ struct PlaceboBackend::State
     bool stillPicture = false;
     pl_deinterlace_params deinterlace = pl_deinterlace_default_params;
     TonalHook tonalHook;
+    BlackLevelHook blackLevelHook;
     const pl_hook* userHooks[ShaderCount] = {};
     std::string hostSource; // Reparse on the decoder's device if it changes.
     const pl_hook* hostHook = nullptr;
@@ -1184,13 +1186,15 @@ struct PlaceboBackend::State
                                         (previous.scaling && settings.scaling &&
                                          memcmp(&*previous.scaling, &*settings.scaling, sizeof(ScalingSettings))) ||
                                         previous.linearDownscaling != settings.linearDownscaling;
+            const bool blackLevelChanged = BlackLevelOf(previous) != BlackLevelOf(settings);
             if (!settings.rtxSuperResolution && !settings.rtxHdr)
                 rtx.Reset();
             else if (previous.rtxSuperResolution != settings.rtxSuperResolution || previous.rtxHdr != settings.rtxHdr ||
                      previous.deinterlacing != settings.deinterlacing ||
-                     previous.chromaUpscaler != settings.chromaUpscaler || scalingChanged || hdr10PlusChanged)
+                     previous.chromaUpscaler != settings.chromaUpscaler || scalingChanged || hdr10PlusChanged ||
+                     (settings.rtxHdr && blackLevelChanged))
                 rtx.Invalidate();
-            if (memcmp(&previous.tonal, &settings.tonal, sizeof(settings.tonal)) && renderer)
+            if ((memcmp(&previous.tonal, &settings.tonal, sizeof(settings.tonal)) || blackLevelChanged) && renderer)
                 pl_renderer_flush_cache(renderer);
             // Timing and presentation changes keep the measured movie bounds.
             // Throwing them away would briefly fit the encoded bars again.
@@ -1205,6 +1209,12 @@ struct PlaceboBackend::State
             }
         }
         return hr;
+    }
+
+    // Share of the signal range that becomes black; 0 is off.
+    static float BlackLevelOf(const RenderSettings& s)
+    {
+        return s.colorAdjustment ? s.blackLevel / 100.f : 0.f;
     }
 
     void RepaintPending()
@@ -2733,7 +2743,7 @@ struct PlaceboBackend::State
         // NATIVE hooks never run (issue #51). The order holds, since
         // libplacebo runs hooks by stage. A shader that also hooks after
         // scaling stays in the main pass.
-        const pl_hook* rtxHooks[ShaderCount + 1] = {};
+        const pl_hook* rtxHooks[ShaderCount + 2] = {};
         int rtxHookIds[ShaderCount] = {};
         int rtxHookCount = 0;
         uint64_t rtxHookKey = 0;
@@ -2763,6 +2773,14 @@ struct PlaceboBackend::State
         {
             rtxHooks[rtxHookCount] = host;
             rtxHookKey = (rtxHookKey ^ host->signature) * 0x100000001b3ULL;
+        }
+        // RTX HDR: the level means the film's own signal, so before the driver.
+        blackLevelHook.level = BlackLevelOf(settings);
+        const bool earlyBlack = rtxHdr && blackLevelHook.level > 0;
+        if (earlyBlack)
+        {
+            rtxHooks[rtxHookCount + earlyHost] = &blackLevelHook.hook;
+            rtxHookKey = (rtxHookKey ^ blackLevelHook.hook.signature) * 0x100000001b3ULL;
         }
         bool rtxShaders = false;
         // A shader of this picture is still compiling in the background.
@@ -2804,7 +2822,7 @@ struct PlaceboBackend::State
                                    targetH,
                                    NativePicture(image),
                                    rtxHooks,
-                                   rtxHookCount + earlyHost,
+                                   rtxHookCount + earlyHost + earlyBlack,
                                    rtxHookKey,
                                    true);
             bool ready = bool(current);
@@ -2826,7 +2844,7 @@ struct PlaceboBackend::State
                                      targetH,
                                      NativePicture(mixFrames[i]),
                                      rtxHooks,
-                                     rtxHookCount + earlyHost,
+                                     rtxHookCount + earlyHost + earlyBlack,
                                      rtxHookKey,
                                      true);
                 ready = bool(mixed);
@@ -2976,11 +2994,13 @@ struct PlaceboBackend::State
                 sharpenState = 2;
         }
 
-        const pl_hook* hooks[ShaderCount + 7] = {};
+        const pl_hook* hooks[ShaderCount + 8] = {};
         int hookIds[ShaderCount] = {};
         int users = 0, count = 0;
         if (params.num_hooks)
             hooks[count++] = sharpenHook;
+        if (blackLevelHook.level > 0 && !(earlyBlack && processed.active))
+            hooks[count++] = &blackLevelHook.hook;
         tonalHook.settings = settings.tonal;
         if (ActiveTonal(settings.tonal) && pl_color_space_is_hdr(&image.color))
             hooks[count++] = &tonalHook.hook;
@@ -3835,7 +3855,8 @@ HRESULT PlaceboBackend::SetSettings(const RenderSettings& settings)
         return E_INVALIDARG;
     if (!range(settings.saturation, 0, 100) || !range(settings.contrast, 0, 100) ||
         !range(settings.brightness, -1, 1) || !range(settings.gamma, 0, 100) ||
-        !range(settings.hue, -3.141593f, 3.141593f) || !range(settings.temperature, -1.143f, 5.286f))
+        !range(settings.hue, -3.141593f, 3.141593f) || !range(settings.temperature, -1.143f, 5.286f) ||
+        !range(settings.blackLevel, 0, 10))
         return E_INVALIDARG;
     if (!ValidBlackBars(settings.blackBars) || settings.imagePosition < 0 || settings.imagePosition > 2 ||
         !range(settings.anamorphic, 1, 2))

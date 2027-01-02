@@ -165,6 +165,120 @@ int main()
     printf(
         "PASS HDR tonal grading: 9 controls, SDR/HDR targets, neutral identity, isolated highlights, SDR bypass, persistence, validation\n");
 
+    // Black Level (issue #133): the chosen level becomes black, brighter parts
+    // stay, in SDR, HDR10 and HLG, for SDR and HDR output.
+    s.tonal = {};
+    s.colorAdjustment = true;
+    for (int kind = 0; kind < 3; kind++)
+    {
+        const char* name = kind == 0 ? "SDR" : kind == 1 ? "HDR10" : "HLG";
+        f.color = kind ? pl_color_space_hdr10 : pl_color_space_bt709;
+        if (kind == 2)
+            f.color.transfer = PL_COLOR_TRC_HLG;
+        f.matrix = kind ? PL_COLOR_SYSTEM_BT_2020_NC : PL_COLOR_SYSTEM_BT_709;
+        // Left to right 0 to 20 % signal; the right half rises to white.
+        for (int y = 0; y < 64; y++)
+            for (int x = 0; x < 64; x++)
+                input[y * 64 + x] = uint16_t((64 + (x < 32 ? x * 175 / 31 : 175 + (x - 31) * 701 / 32)) << 6);
+        upload();
+        for (bool hdr : {false, true})
+        {
+            s.hdrMode = hdr ? 1 : 2;
+            s.blackLevel = 0;
+            const auto base = draw(hdr);
+            for (float level : {2.85f, 10.f})
+            {
+                s.blackLevel = level;
+                const auto black = draw(hdr);
+                const int zero = base[0];
+                const float knee = std::max(15.f, 4 * level);
+                int previous = 0, changed = 0;
+                for (int x = 0; x < 64; x++)
+                {
+                    const float signal = float((input[x] >> 6) - 64) / 8.76f;
+                    const int was = base[x * 4], now = black[x * 4];
+                    if (signal < level - .1f)
+                        Check(now <= zero + 1, "raised black becomes black");
+                    Check(now <= was + 1, "Black Level never brightens");
+                    Check(now + 1 >= previous, "shadows stay in order");
+                    if (signal > knee + .1f)
+                        Check(abs(now - was) <= 1, "brighter parts stay");
+                    changed += was - now;
+                    previous = now;
+                }
+                printf(
+                    "%s to %s, Black Level %.2f: darkened by %d\n", name, hdr ? "HDR" : "SDR", double(level), changed);
+                Check(changed > 10, "Black Level reaches the picture");
+            }
+            s.colorAdjustment = false;
+            Check(Delta(base, draw(hdr)) == 0, "off without Color Adjustment");
+            s.colorAdjustment = true;
+            s.blackLevel = 0;
+            Check(Delta(base, draw(hdr)) == 0, "0 restores the picture exactly");
+        }
+    }
+    // RTX HDR turns SDR into HDR in the driver: the level means the film's own
+    // signal there too, not the driver's.
+    {
+        const int w = 640, h = 360;
+        VideoFrame sdr;
+        sdr.width = w;
+        sdr.height = h;
+        sdr.stride = w * 2;
+        sdr.format = PixelFormat::P010;
+        sdr.matrix = PL_COLOR_SYSTEM_BT_709;
+        sdr.color = pl_color_space_bt709;
+        std::vector<uint16_t> ramp(size_t(w) * h * 3 / 2, 512 << 6);
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+                ramp[y * w + x] = uint16_t((64 + (x / 20) * 263 / 31) << 6); // steps up to 30 % signal
+        PlaceboBackend rtx;
+        RenderSettings r;
+        r.hdrMode = 1;
+        r.ditherMethod = 3;
+        auto render = [&](bool on, float level)
+        {
+            r.rtxHdr = on;
+            r.blackLevel = level;
+            Check(SUCCEEDED(rtx.SetSettings(r)), "RTX HDR settings");
+            Check(SUCCEEDED(rtx.Upload(sdr, reinterpret_cast<const uint8_t*>(ramp.data()), ramp.size() * 2)),
+                  "RTX HDR upload");
+            std::vector<uint8_t> bytes;
+            Check(SUCCEEDED(rtx.RenderOffscreen(w, h, bytes, true, 16)), "RTX HDR render");
+            std::vector<double> steps;
+            for (int x = 10; x < w; x += 20)
+                steps.push_back(reinterpret_cast<const uint16_t*>(bytes.data())[(size_t(h / 2) * w + x) * 4] / 655.35);
+            return steps;
+        };
+        const auto plain = render(false, 0), base = render(true, 0), black = render(true, 2.85f);
+        double differs = 0;
+        for (size_t i = 0; i < plain.size(); i++)
+            differs = std::max(differs, std::abs(plain[i] - base[i]));
+        if (differs < .5)
+            puts("SKIP Black Level with RTX HDR: not available here");
+        else
+        {
+            for (size_t i = 0; i < base.size(); i++)
+                printf("  signal %5.2f %%: RTX HDR %6.2f %%, with Black Level %6.2f %%\n",
+                       double(i * 263 / 31) / 8.76,
+                       base[i],
+                       black[i]);
+            for (size_t i = 0; i < base.size(); i++)
+            {
+                const double signal = double(i * 263 / 31) / 8.76;
+                if (signal < 2.7)
+                    Check(black[i] <= base[0] + .1, "RTX HDR: raised black becomes black");
+                if (signal > 16)
+                    Check(std::abs(black[i] - base[i]) < .5, "RTX HDR: brighter parts stay");
+            }
+            puts("PASS Black Level with RTX HDR");
+        }
+    }
+    bad = s;
+    bad.blackLevel = 11;
+    Check(FAILED(backend.SetSettings(bad)), "reject a Black Level out of range");
+    puts("PASS Black Level: SDR, HDR10 and HLG, SDR and HDR output, off by default (issue #133)");
+
     // Issue #85: 4K HDR shown smaller with SSimDownscaler, tone controls
     // switched on and changed during playback. The grading pass is still
     // compiling in the background when it first runs; SSimDownscaler then

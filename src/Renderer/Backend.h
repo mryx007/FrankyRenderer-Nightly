@@ -70,6 +70,7 @@ struct RenderSettings
     ColorMappingSettings colorMapping;
     float saturation = 1.f, contrast = 1.f, brightness = 0.f, gamma = 1.f;
     float hue = 0, temperature = 0;
+    float blackLevel = 0; // percent of the signal that becomes black, 0=off
     bool colorAdjustment = true;
     float sdrNits = 203.f;
     float hdrNits = 0, antiringing = 0, upscalerBlur = 0, downscalerBlur = 0;

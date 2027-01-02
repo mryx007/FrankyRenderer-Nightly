@@ -64,6 +64,8 @@ struct D2DControl
     bool searchByCard = false;
     // A key changes a number by this much; 0 picks a step from the range.
     float keyStep = 0;
+    // Plus and minus change it by this much; 0 takes a few steps at once.
+    float clickStep = 0;
     // A row of the shortcut tree: its depth, whether it is open, and how many
     // keys are assigned below it.
     int treeLevel = -1;

@@ -85,6 +85,7 @@ int wmain(int argc, wchar_t** argv)
         Require(legacy.hdrMode == 1 && !legacy.autoHdr, "legacy Auto migrates without enabling Windows HDR");
         original.brightness = .125f;
         original.saturation = 1.2345678f;
+        original.blackLevel = 2.85f;
         original.autoHdr = FALSE;
         original.presentAhead = 3;
         original.cpuQueue = 24;
@@ -147,6 +148,8 @@ int wmain(int argc, wchar_t** argv)
         Require(restored.motionThreshold == .25f, "Oversample threshold was lost");
         Require(SettingsIni::Serialize(restored) == text, "Backup round-trip changed values");
         Require(restored.saturation == original.saturation, "Float precision was lost");
+        Require(restored.blackLevel == 2.85f && PlaceboSettings{}.blackLevel == 0,
+                "Black Level was lost or is not off by default");
         Require(restored.debandThreshold == -1 && restored.scaling.antiringing == -1, "Default sentinel was lost");
         Require(!wcscmp(restored.iccPath, original.iccPath), "Unicode path was lost");
         Require(!memcmp(&restored.userShaders, &original.userShaders, sizeof(original.userShaders)),

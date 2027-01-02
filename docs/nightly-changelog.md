@@ -1,5 +1,7 @@
 ### Added
 
+- Black Level Correction under Color Adjustment turns raised black in a film into real black
+
 ### Changed
 
 - Settings menu with a background gradient and softer corners; the gradient can be changed or switched off

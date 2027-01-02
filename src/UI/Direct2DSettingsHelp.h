@@ -57,6 +57,8 @@ inline const wchar_t* D2DSettingHelp(std::wstring_view name)
         {L"Enable Color Adjustment",
          L"Enable the picture controls in this section. Neutral values preserve the original image."},
         {L"Brightness", L"Offset the picture's brightness. 0 preserves the original level."},
+        {L"Black Level Correction (%)",
+         L"Turns raised black in a film into real black. Only dark areas change. 0 is off."},
         {L"Contrast", L"Scale the spread between dark and bright values. 1 is unchanged."},
         {L"Saturation", L"Scale color intensity. 0 removes color; 1 preserves the original saturation."},
         {L"Gamma", L"Change the picture's tonal response. 1 preserves the original gamma."},

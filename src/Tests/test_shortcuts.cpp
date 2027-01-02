@@ -57,9 +57,11 @@ int main()
 
     PlaceboSettings s;
     s.brightness = .5f;
+    s.blackLevel = 3;
     s.gamma = 2;
     ResetPicture(s);
-    Require(s.brightness == 0 && s.gamma == 1 && s.contrast == 1 && s.saturation == 1, "picture controls reset");
+    Require(s.brightness == 0 && s.blackLevel == 0 && s.gamma == 1 && s.contrast == 1 && s.saturation == 1,
+            "picture controls reset");
     Require(SUCCEEDED(ValidateSettings(s)), "settings stay valid");
 
     // Custom entries: any menu setting through the settings model.

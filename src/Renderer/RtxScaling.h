@@ -1,4 +1,5 @@
 #pragma once
+#include "Renderer/BlackLevelHook.h"
 #include "Renderer/Trace.h"
 #include "Renderer/RtxVideoProcessor.h"
 #include "Renderer/BackgroundCompile.h"
@@ -828,7 +829,8 @@ class RtxScaling
         mode = upscale && trueHdr ? L"Super Resolution + HDR" : trueHdr ? L"HDR" : L"Super Resolution";
         status = mode;
         status += direct ? L" · decoder picture" : L" · prepared";
-        if (hookKey)
+        // Black Level runs here too, but is no shader of the user.
+        if (hookKey && (hookCount > 1 || hooks[0]->signature != BlackLevelHook::Signature))
             status += L" · shaders first";
         status += HdrRefusal();
         if (status != traced)

@@ -130,6 +130,7 @@ static PlaceboSettings Salvage(const PlaceboSettings& loaded)
         FIELD(saturation),
         FIELD(contrast),
         FIELD(brightness),
+        FIELD(blackLevel),
         FIELD(gamma),
         FIELD(sdrNits),
         FIELD(deband),
@@ -350,6 +351,7 @@ PlaceboSettings LoadSettings(const std::wstring& display)
     Float(key, L"Saturation", settings.saturation);
     Float(key, L"Contrast", settings.contrast);
     Float(key, L"Brightness", settings.brightness);
+    Float(key, L"BlackLevel", settings.blackLevel);
     Float(key, L"Gamma", settings.gamma);
     Float(key, L"SDRNits", settings.sdrNits);
     Float(key, L"KneeAdaptation", settings.kneeAdaptation);
@@ -662,7 +664,7 @@ HRESULT ValidateSettings(const PlaceboSettings& s)
             return E_INVALIDARG;
     if (!range(s.hue, -3.141593f, 3.141593f) || !range(s.temperature, -1.143f, 5.286f) ||
         !range(s.saturation, 0, 100) || !range(s.contrast, 0, 100) || !range(s.brightness, -1, 1) ||
-        !range(s.gamma, 0, 100) || !range(s.sdrNits, 40, 1000))
+        !range(s.blackLevel, 0, 10) || !range(s.gamma, 0, 100) || !range(s.sdrNits, 40, 1000))
         return E_INVALIDARG;
     for (const auto* name : {s.upscaler, s.downscaler})
     {
@@ -744,6 +746,7 @@ RenderSettings BackendSettings(const PlaceboSettings& s)
     out.saturation = s.saturation;
     out.contrast = s.contrast;
     out.brightness = s.brightness;
+    out.blackLevel = s.blackLevel;
     out.gamma = s.gamma;
     out.sdrNits = s.sdrNits;
     out.hdrNits = s.hdrNits;
@@ -880,6 +883,7 @@ static HRESULT WriteSettings(const PlaceboSettings& s)
     save(L"Saturation", REG_BINARY, &s.saturation, 4);
     save(L"Contrast", REG_BINARY, &s.contrast, 4);
     save(L"Brightness", REG_BINARY, &s.brightness, 4);
+    save(L"BlackLevel", REG_BINARY, &s.blackLevel, 4);
     save(L"Gamma", REG_BINARY, &s.gamma, 4);
     save(L"SDRNits", REG_BINARY, &s.sdrNits, 4);
     save(L"Deinterlacing", REG_DWORD, &s.deinterlacing, 4);
