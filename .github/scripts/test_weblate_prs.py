@@ -27,6 +27,18 @@ class TranslationPolicy(unittest.TestCase):
         self.assertEqual(validate_catalog(TEMPLATE, TEMPLATE), 0)
         self.assertEqual(validate_catalog(HEADER + 'msgid "Old source"\nmsgstr "Alter Text"\n', TEMPLATE), 1)
 
+    def test_percent_sign_is_no_placeholder(self):
+        for entry in ['msgid "crops at most 5%."\nmsgstr "nejvýše 5 % obrazu."\n',
+                      'msgid "5 % of it"\nmsgstr "5 % davon"\n']:
+            with self.subTest(entry=entry):
+                self.assertEqual(validate_catalog(HEADER + entry, TEMPLATE), 1)
+        # In a printf text the same percent sign would swallow an argument.
+        for entry in ['msgid "%s: 5%% of it"\nmsgstr "%s: 5 % obrazu"\n',
+                      'msgid "Save (%d)"\nmsgstr "Save 5 % obrazu (%d)"\n',
+                      'msgid "Save (%d)"\nmsgstr "Save"\n']:
+            with self.subTest(entry=entry), self.assertRaises(ValueError):
+                validate_catalog(HEADER + entry, TEMPLATE)
+
     def test_bad_catalogs(self):
         for entry in ['msgid "Hello %s"\nmsgstr "Hallo"\n',
                       'msgid "Hello %s"\nmsgstr "Hallo %d"\n',

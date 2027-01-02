@@ -15,6 +15,12 @@ def placeholders(text):
     return [match.group() for match in PRINTF.finditer(text) if match.group() != "%%"]
 
 
+def is_format(text):
+    # Only these texts go through printf; all others are shown as they are.
+    # In those "5 % of" is a percent sign, not a placeholder with a space flag.
+    return "%%" in text or any(" " not in match for match in placeholders(text))
+
+
 def validate_catalog(text, template_text):
     if len(text.encode("utf-8")) > 2_000_000 or "\x00" in text:
         raise ValueError("Invalid or oversized PO file")
@@ -32,7 +38,7 @@ def validate_catalog(text, template_text):
         # Weblate can lag behind a newly generated template. Old source texts
         # are harmless: the renderer ignores them and completeness only counts
         # entries present in the current template.
-        if entry.msgstr and placeholders(entry.msgstr) != placeholders(entry.msgid):
+        if entry.msgstr and is_format(entry.msgid) and placeholders(entry.msgstr) != placeholders(entry.msgid):
             raise ValueError(f"Changed printf placeholders: {entry.msgid!r}")
     # Exercise the same serializer used to consume PO catalogs as well.
     catalog.to_binary()
