@@ -1623,11 +1623,14 @@ msgid "Offset the picture's brightness. 0 preserves the original level."
 msgstr "调整画面亮度偏移。0 保留原始亮度。"
 
 #. Setting name (Color > Picture Controls)
+#. Setting name (Shortcuts > )
 msgid "Black Level Correction (%)"
 msgstr "黑电平校正 (%)"
 
 #. Setting description (Color > Picture Controls > Black Level Correction (%))
-msgid "Turns raised black in a film into real black. Only dark areas change. 0 is off."
+msgid ""
+"Turns raised black in a film into real black. Only dark areas change. 0 is "
+"off."
 msgstr "将影片中偏灰的黑色还原为纯黑。仅影响暗部。0 为关闭。"
 
 #. Setting name (Color > Picture Controls)

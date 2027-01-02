@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: FrankyRenderer\n"
-"PO-Revision-Date: 2026-12-30 23:07+0000\n"
+"PO-Revision-Date: 2027-01-02 09:54+0000\n"
 "Last-Translator: Michal Várady <majkl82@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/frankyrenderer/"
 "settings-menu/cs/>\n"
@@ -830,9 +830,7 @@ msgstr "Rozklad barev"
 
 #. Setting description (Processing > Dithering > Algorithm)
 msgid "Error diffusion costs more GPU time."
-msgstr ""
-"Difuze chyby zabírá více času GPU. Při vysokém rozlišení se pro velká jádra "
-"použije modrý šum."
+msgstr "Difuze chyby zabírá více času GPU."
 
 #. Choice (Processing > Dithering > Algorithm)
 #. Setting name (Shortcuts > )
@@ -991,9 +989,9 @@ msgid ""
 "Fit keeps all active content. Fill covers the output and can crop image "
 "content. Fill Small Bars Only fills it if this crops at most 5%."
 msgstr ""
-"Přizpůsobení zachová celý aktivní obraz. Vyplnění pokryje celou výstupní "
-"plochu a může část obrazu oříznout. „Vyplnit jen malé pruhy“ vyplní obraz, "
-"pokud se ořízne nejvýše 5 %."
+"„Přizpůsobit“ zachová celý aktivní obraz. „Vyplnit“ pokryje celou výstupní "
+"plochu a může část obrazu oříznout. „Vyplnit při malých pruzích“ vyplní "
+"výstup, pokud se přitom ořízne nejvýše 5 % obrazu."
 
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
@@ -1008,7 +1006,7 @@ msgstr "Vyplnit (může oříznout obraz)"
 #. Choice (Processing > Detection & Zoom > Zoom Mode)
 #. Setting name (Shortcuts > )
 msgid "Fill Small Bars Only"
-msgstr "Vyplnit jen malé pruhy"
+msgstr "Vyplnit při malých pruzích"
 
 #. Setting name (Processing > Detection & Zoom)
 #. Setting name (Shortcuts > )
@@ -1244,8 +1242,8 @@ msgid ""
 "Off: gamma light. Fewer halos at hard edges, but fine bright details get "
 "darker."
 msgstr ""
-"Vypnuto: gama světlo. Méně halo efektů na ostrých hranách, ale jemné světlé "
-"detaily jsou tmavší."
+"Při vypnutí se použijí hodnoty s gama korekcí. Na ostrých hranách vzniká "
+"méně lemů, jemné světlé detaily však ztmavnou."
 
 #. Setting name (Scaling > Filters)
 #. Choice (Scaling > Custom Filter Role > Role)
@@ -1263,7 +1261,7 @@ msgstr ""
 #. Choice (Scaling > Custom: Plane Upscaler (Chroma / Alpha) > Starting Filter)
 #. Setting name (Shortcuts > )
 msgid "Default (as Upscaler)"
-msgstr "Výchozí (jako zvětšování)"
+msgstr "Výchozí (podle filtru pro zvětšování obrazu)"
 
 #. Choice description (Scaling > Filters > Plane Upscaler (Chroma / Alpha))
 #. Choice description (Scaling > Filters > Plane Downscaler (Chroma / Alpha))
@@ -1286,7 +1284,7 @@ msgstr ""
 #. Choice (Scaling > Custom: Plane Downscaler (Chroma / Alpha) > Starting Filter)
 #. Setting name (Shortcuts > )
 msgid "Default (as Downscaler)"
-msgstr "Výchozí (jako zmenšování)"
+msgstr "Výchozí (podle filtru pro zmenšování obrazu)"
 
 #. Setting name (Scaling > Filters)
 #. Setting name (Shortcuts > )
@@ -1743,12 +1741,17 @@ msgid "Offset the picture's brightness. 0 preserves the original level."
 msgstr "Posouvá úroveň jasu obrazu. Hodnota 0 zachová původní úroveň."
 
 #. Setting name (Color > Picture Controls)
+#. Setting name (Shortcuts > )
 msgid "Black Level Correction (%)"
 msgstr "Korekce úrovně černé (%)"
 
 #. Setting description (Color > Picture Controls > Black Level Correction (%))
-msgid "Turns raised black in a film into real black. Only dark areas change. 0 is off."
-msgstr "Změní zesvětlenou černou ve filmu na skutečnou černou. Mění se jen tmavá místa. 0 je vypnuto."
+msgid ""
+"Turns raised black in a film into real black. Only dark areas change. 0 is "
+"off."
+msgstr ""
+"Změní zesvětlenou černou ve filmu na skutečnou černou. Mění se jen tmavá "
+"místa. 0 je vypnuto."
 
 #. Setting name (Color > Picture Controls)
 #. Setting name (HDR > Shadows)
@@ -3973,8 +3976,8 @@ msgid ""
 "Changes apply to every display. Off: each keeps them and can be changed "
 "alone."
 msgstr ""
-"Změny platí pro každý displej. Vypnuto: každý si je ponechá a lze ho měnit "
-"samostatně."
+"Změny platí pro všechny displeje. Po vypnutí zůstane dosavadní nastavení "
+"zachováno a lze ho upravovat pro každý displej zvlášť."
 
 #. Setting description (Profiles > Display > Display)
 msgid "Normal settings for videos without a profile. Each display has its own."
@@ -4354,7 +4357,7 @@ msgstr "Stiskněte klávesy…"
 
 #. Menu text; keep %d and %s placeholders
 msgid "%s is already used by \"%s\"."
-msgstr "%s už používá „%s“."
+msgstr "Zkratka %s už se používá pro „%s“."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Quality"
@@ -4434,7 +4437,9 @@ msgstr "Při %sp tento displej nabízí %s Hz."
 
 #. Menu text; keep %d and %s placeholders
 msgid "No 23 or 24 Hz mode, so films cannot switch here."
-msgstr "Chybí režim 23 nebo 24 Hz, filmy se zde proto nemohou přepnout."
+msgstr ""
+"Chybí režim 23 nebo 24 Hz. Při přehrávání filmů se proto režim displeje "
+"nepřepne."
 
 #. Menu text; keep %d and %s placeholders
 msgid "Other resolutions: %s."
