@@ -9,6 +9,7 @@
 #include <cstdio>
 #include <cstring>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace StreamInfo
@@ -186,6 +187,7 @@ inline std::wstring AudioFormatText(const AM_MEDIA_TYPE& type)
     const bool extensible = wave.wFormatTag == WAVE_FORMAT_EXTENSIBLE && type.cbFormat >= sizeof(WAVEFORMATEXTENSIBLE);
     const auto* ext = extensible ? reinterpret_cast<const WAVEFORMATEXTENSIBLE*>(type.pbFormat) : nullptr;
     const bool pcm = text.rfind(L"PCM", 0) == 0;
+    const bool bitstream = text.rfind(L"Bitstream", 0) == 0;
     if (pcm)
     {
         const unsigned bits =
@@ -194,7 +196,8 @@ inline std::wstring AudioFormatText(const AM_MEDIA_TYPE& type)
             text += L" " + std::to_wstring(bits) + L" bit";
     }
     constexpr wchar_t dot[] = L" · ";
-    if (wave.nSamplesPerSec)
+    // Over HDMI the rate is the carrier's (192 kHz), not the track's.
+    if (wave.nSamplesPerSec && !(bitstream && extensible))
     {
         wchar_t rate[16];
         if (wave.nSamplesPerSec % 1000)
@@ -205,15 +208,25 @@ inline std::wstring AudioFormatText(const AM_MEDIA_TYPE& type)
     }
     // Bitstream packs the coded audio into a stereo PCM frame; its channel
     // count says nothing about the track.
-    if (wave.nChannels && text.rfind(L"Bitstream", 0) != 0)
+    if (wave.nChannels && !bitstream)
         text += dot + ChannelLayout(wave.nChannels, ext ? ext->dwChannelMask : 0);
     // Splitters state lossless tracks (TrueHD, DTS-HD MA) at the size of the
     // decoded PCM (48 kHz 24 bit 7.1: 9.2 Mb/s), not their real bitrate.
     const bool decodedSize =
         wave.nAvgBytesPerSec == DWORD(uint64_t(wave.nSamplesPerSec) * wave.nChannels * wave.wBitsPerSample / 8);
-    if (!pcm && text.rfind(L"Bitstream", 0) != 0 && wave.nAvgBytesPerSec > 0 && !decodedSize)
+    if (!pcm && !bitstream && wave.nAvgBytesPerSec > 0 && !decodedSize)
         text += dot + Rate(wave.nAvgBytesPerSec * 8.);
     return text;
+}
+
+// Decoders announce DTS passed through over S/PDIF as AC-3 (LAV, MPC-BE); the
+// track it comes from tells them apart.
+inline std::wstring PassedThrough(const std::wstring& output, const std::wstring& input)
+{
+    constexpr std::wstring_view ac3 = L"Bitstream Dolby Digital (AC-3)";
+    if (output.starts_with(ac3) && input.starts_with(L"DTS"))
+        return L"Bitstream DTS" + output.substr(ac3.size());
+    return output;
 }
 
 // The bitrate a splitter states for a video stream, 0 when it gives none.
@@ -308,8 +321,10 @@ inline Microsoft::WRL::ComPtr<IBaseFilter> PeerFilter(IPin* pin)
     return filter;
 }
 
-// A switcher (MPC-HC's audio switcher) keeps every track connected; the one
-// it plays is the enabled stream whose media type matches an input.
+// A switcher (MPC-HC, MPC-BE) keeps every track connected and lists them in
+// the order of its inputs. The position counts: MPC-BE states its output
+// format for all of them. Only when an input carries several streams
+// (LAV Splitter plus an audio file) does the media type have to do.
 inline Microsoft::WRL::ComPtr<IPin> ActiveInput(IBaseFilter* filter,
                                                 const std::vector<Microsoft::WRL::ComPtr<IPin>>& inputs)
 {
@@ -325,7 +340,10 @@ inline Microsoft::WRL::ComPtr<IPin> ActiveInput(IBaseFilter* filter,
             if (FAILED(select->Info(i, &type, &flags, nullptr, nullptr, nullptr, nullptr, nullptr)) || !type)
                 continue;
             Microsoft::WRL::ComPtr<IPin> match;
-            if (flags & (AMSTREAMSELECTINFO_ENABLED | AMSTREAMSELECTINFO_EXCLUSIVE))
+            const bool enabled = flags & (AMSTREAMSELECTINFO_ENABLED | AMSTREAMSELECTINFO_EXCLUSIVE);
+            if (enabled && streams == inputs.size())
+                match = inputs[i];
+            else if (enabled)
                 for (const auto& pin : inputs)
                 {
                     MediaType connected;
@@ -391,6 +409,7 @@ inline Audio ReadAudio(IFilterGraph* graph)
         if (type.Read(pin.Get()))
             audio.input = AudioFormatText(type.type);
     }
+    audio.output = PassedThrough(audio.output, audio.input);
     return audio;
 }
 

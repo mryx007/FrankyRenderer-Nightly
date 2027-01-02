@@ -35,10 +35,238 @@ GUID Tag(DWORD tag)
 {
     return {tag, 0, 0x10, {0x80, 0, 0, 0xaa, 0, 0x38, 0x9b, 0x71}};
 }
+
+// One input pin of the switcher below; only its media type is asked for.
+struct FakePin : IPin
+{
+    DWORD tag;
+
+    explicit FakePin(DWORD tag) : tag(tag) {}
+
+    STDMETHODIMP QueryInterface(REFIID, void**) override
+    {
+        return E_NOINTERFACE;
+    }
+
+    STDMETHODIMP_(ULONG) AddRef() override
+    {
+        return 2;
+    }
+
+    STDMETHODIMP_(ULONG) Release() override
+    {
+        return 1;
+    }
+
+    STDMETHODIMP Connect(IPin*, const AM_MEDIA_TYPE*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP ReceiveConnection(IPin*, const AM_MEDIA_TYPE*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP Disconnect() override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP ConnectedTo(IPin**) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP ConnectionMediaType(AM_MEDIA_TYPE* type) override
+    {
+        *type = {};
+        type->majortype = MEDIATYPE_Audio;
+        type->subtype = Tag(tag);
+        return S_OK;
+    }
+
+    STDMETHODIMP QueryPinInfo(PIN_INFO*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP QueryDirection(PIN_DIRECTION*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP QueryId(LPWSTR*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP QueryAccept(const AM_MEDIA_TYPE*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP EnumMediaTypes(IEnumMediaTypes**) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP QueryInternalConnections(IPin**, ULONG*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP EndOfStream() override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP BeginFlush() override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP EndFlush() override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP NewSegment(REFERENCE_TIME, REFERENCE_TIME, double) override
+    {
+        return E_NOTIMPL;
+    }
+};
+
+// A switcher that states the given format for each of its streams.
+struct FakeSwitcher : IBaseFilter, IAMStreamSelect
+{
+    std::vector<DWORD> tags;
+    DWORD playing = 0;
+
+    STDMETHODIMP QueryInterface(REFIID id, void** object) override
+    {
+        *object = id == IID_IAMStreamSelect ? static_cast<IAMStreamSelect*>(this) : nullptr;
+        return *object ? S_OK : E_NOINTERFACE;
+    }
+
+    STDMETHODIMP_(ULONG) AddRef() override
+    {
+        return 2;
+    }
+
+    STDMETHODIMP_(ULONG) Release() override
+    {
+        return 1;
+    }
+
+    STDMETHODIMP GetClassID(CLSID*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP Stop() override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP Pause() override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP Run(REFERENCE_TIME) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP GetState(DWORD, FILTER_STATE*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP SetSyncSource(IReferenceClock*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP GetSyncSource(IReferenceClock**) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP EnumPins(IEnumPins**) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP FindPin(LPCWSTR, IPin**) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP QueryFilterInfo(FILTER_INFO*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP JoinFilterGraph(IFilterGraph*, LPCWSTR) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP QueryVendorInfo(LPWSTR*) override
+    {
+        return E_NOTIMPL;
+    }
+
+    STDMETHODIMP Count(DWORD* count) override
+    {
+        *count = DWORD(tags.size());
+        return S_OK;
+    }
+
+    STDMETHODIMP
+    Info(long i, AM_MEDIA_TYPE** type, DWORD* flags, LCID*, DWORD*, WCHAR**, IUnknown**, IUnknown**) override
+    {
+        *type = static_cast<AM_MEDIA_TYPE*>(CoTaskMemAlloc(sizeof(AM_MEDIA_TYPE)));
+        **type = {};
+        (*type)->majortype = MEDIATYPE_Audio;
+        (*type)->subtype = Tag(tags[i]);
+        *flags = DWORD(i) == playing ? AMSTREAMSELECTINFO_EXCLUSIVE : 0;
+        return S_OK;
+    }
+
+    STDMETHODIMP Enable(long, DWORD) override
+    {
+        return E_NOTIMPL;
+    }
+};
+
+void ExpectActive(std::vector<DWORD> streams, DWORD playing, size_t want, const char* what)
+{
+    FakePin pins[] = {FakePin(1), FakePin(1), FakePin(0x92)};
+    std::vector<Microsoft::WRL::ComPtr<IPin>> inputs;
+    for (auto& pin : pins)
+        inputs.emplace_back(&pin);
+    FakeSwitcher switcher;
+    switcher.tags = std::move(streams);
+    switcher.playing = playing;
+    if (StreamInfo::ActiveInput(&switcher, inputs).Get() == &pins[want])
+        return;
+    std::fprintf(stderr, "FAIL active track: %s\n", what);
+    failures++;
+}
 } // namespace
 
 int main()
 {
+    // MPC-BE states its output format for every track: the position decides.
+    for (DWORD track = 0; track < 3; track++)
+        ExpectActive({1, 1, 1}, track, track, "switcher with one format for all");
+    ExpectActive({1, 1, 0x92}, 1, 1, "switcher with each track's format");
+    // More streams than inputs: the format decides, else the first input.
+    ExpectActive({0x2000, 0x2001, 1, 0x92}, 3, 2, "several streams in one input");
+    ExpectActive({0x2000, 0x2001, 1, 0x92}, 0, 0, "unknown format");
     // E-AC-3 5.1 at 640 kb/s, as LAV Splitter offers it.
     {
         static constexpr GUID ddplus = {0xa7fb87af, 0x2d02, 0x42fb, {0xa4, 0xd4, 0x05, 0xcd, 0x93, 0x84, 0x3b, 0xdd}};
@@ -80,7 +308,7 @@ int main()
                L"PCM 24 bit · 44.1 kHz · 7.1",
                "PCM 7.1");
     }
-    // Passthrough to the receiver: no channel count or bitrate of the carrier.
+    // Passthrough to the receiver: no rate, channels or bitrate of the carrier.
     {
         WAVEFORMATEXTENSIBLE f = {};
         f.Format.wFormatTag = WAVE_FORMAT_EXTENSIBLE;
@@ -90,7 +318,7 @@ int main()
         f.Format.nAvgBytesPerSec = 192000 * 16;
         f.SubFormat = {0x0c, 0x0cea, 0x0010, {0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71}};
         Expect(StreamInfo::AudioFormatText(Wave(Tag(WAVE_FORMAT_PCM), f, true)),
-               L"Bitstream Dolby TrueHD · 192 kHz",
+               L"Bitstream Dolby TrueHD",
                "TrueHD bitstream");
         WAVEFORMATEXTENSIBLE ac3 = {};
         ac3.Format.wFormatTag = 0x0092;
@@ -99,6 +327,12 @@ int main()
         Expect(StreamInfo::AudioFormatText(Wave(Tag(WAVE_FORMAT_PCM), ac3, false)),
                L"Bitstream Dolby Digital (AC-3) · 48 kHz",
                "AC-3 SPDIF");
+        // DTS comes with the same tag; the track says what it is.
+        const std::wstring spdif = L"Bitstream Dolby Digital (AC-3) · 48 kHz";
+        Expect(StreamInfo::PassedThrough(spdif, L"DTS · 48 kHz · 5.1"), L"Bitstream DTS · 48 kHz", "DTS SPDIF");
+        Expect(StreamInfo::PassedThrough(spdif, L"DTS-HD · 48 kHz · 7.1"), L"Bitstream DTS · 48 kHz", "DTS core");
+        Expect(StreamInfo::PassedThrough(spdif, L"Dolby Digital (AC-3) · 48 kHz"), spdif, "AC-3 stays");
+        Expect(StreamInfo::PassedThrough(L"PCM 16 bit", L"DTS · 48 kHz"), L"PCM 16 bit", "decoded DTS stays");
     }
     // TrueHD 7.1 as LAV Splitter offers it: the stated rate is the decoded
     // 24-bit PCM size, not the track's, so no bitrate is shown. AC-3 keeps its.
