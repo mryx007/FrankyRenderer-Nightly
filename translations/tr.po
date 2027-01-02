@@ -1746,12 +1746,17 @@ msgid "Offset the picture's brightness. 0 preserves the original level."
 msgstr "Görüntünün parlaklığını kaydırır. 0 özgün düzeyi korur."
 
 #. Setting name (Color > Picture Controls)
+#. Setting name (Shortcuts > )
 msgid "Black Level Correction (%)"
 msgstr "Siyah Düzeyi Düzeltmesi (%)"
 
 #. Setting description (Color > Picture Controls > Black Level Correction (%))
-msgid "Turns raised black in a film into real black. Only dark areas change. 0 is off."
-msgstr "Filmdeki yükseltilmiş siyahı gerçek siyaha dönüştürür. Yalnızca karanlık alanlar değişir. 0 kapalıdır."
+msgid ""
+"Turns raised black in a film into real black. Only dark areas change. 0 is "
+"off."
+msgstr ""
+"Filmdeki yükseltilmiş siyahı gerçek siyaha dönüştürür. Yalnızca karanlık "
+"alanlar değişir. 0 kapalıdır."
 
 #. Setting name (Color > Picture Controls)
 #. Setting name (HDR > Shadows)

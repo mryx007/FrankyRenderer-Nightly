@@ -1610,6 +1610,17 @@ msgid "Offset the picture's brightness. 0 preserves the original level."
 msgstr ""
 
 #. Setting name (Color > Picture Controls)
+#. Setting name (Shortcuts > )
+msgid "Black Level Correction (%)"
+msgstr ""
+
+#. Setting description (Color > Picture Controls > Black Level Correction (%))
+msgid ""
+"Turns raised black in a film into real black. Only dark areas change. 0 is "
+"off."
+msgstr ""
+
+#. Setting name (Color > Picture Controls)
 #. Setting name (HDR > Shadows)
 #. Setting name (HDR > Midtones)
 msgid "Contrast"
