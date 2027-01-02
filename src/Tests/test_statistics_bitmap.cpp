@@ -117,7 +117,7 @@ static void CheckGamma()
     Check(Text(PL_COLOR_TRC_UNKNOWN, sdr) == L"source unknown → output unchanged", "unknown source");
     auto unused = sdr;
     unused.displayGamma = 245;
-    Check(Text(PL_COLOR_TRC_BT_1886, unused) == L"source BT.1886 → output unchanged (Display Gamma 2.45 not used)",
+    Check(Text(PL_COLOR_TRC_BT_1886, unused) == L"source BT.1886 → output unchanged (SDR Gamma Processing off)",
           "SDR says the display gamma is not used");
     puts("PASS statistics gamma: SDR unchanged and processed, exact display gamma, BT.1886 contrast, HDR and "
          "linear output, ICC, unknown source");

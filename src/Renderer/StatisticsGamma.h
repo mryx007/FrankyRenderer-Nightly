@@ -98,14 +98,10 @@ inline std::wstring Text(pl_color_transfer source, const Output& out)
         shown = display();
     else
     {
-        // SDR stays as it is: a chosen display gamma is not used for it.
+        // SDR stays as it is. With a chosen display gamma, say why it has no effect.
         shown = L"unchanged";
-        if (out.displayGamma == 1)
-            shown += L" (Display Gamma BT.1886 not used)";
-        else if (out.displayGamma == 2)
-            shown += L" (Display Gamma sRGB not used)";
-        else if (out.displayGamma >= 100)
-            shown += L" (Display Gamma " + Curve(out.displayGamma) + L" not used)";
+        if (out.displayGamma > 0)
+            shown += L" (SDR Gamma Processing off)";
     }
     return L"source " + Name(source) + L" → output " + shown;
 }
